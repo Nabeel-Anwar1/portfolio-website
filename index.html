@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-host="netlify">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nabeel Anwar's portfolio</title>
+<meta name="description" content="Nabeel Anwar is a software developer with a maths degree. Try his apps right on the page.">
+<meta property="og:title" content="Nabeel Anwar, software developer">
+<meta property="og:description" content="Break the rack, then try the apps.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23d21f34'/><circle cx='11' cy='10' r='4' fill='%23fff' opacity='.7'/></svg>">
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(fonts/unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Colours come from the Snooker Scorer app: royal blue and sandy brown. Red, yellow and ink are the other balls. */
+:root{color-scheme:light;--blue:#2a4bd0;--deep:#1d36a3;--sand:#f4a460;--red:#c91d32;--yellow:#ffd23f;--ink:#0d1433;--white:#fff;--sky:#dde6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;line-height:1.1;margin:0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px)}
+h3{font-size:clamp(20px,2vw,25px)}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--ink);color:var(--white);font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.light{background:var(--white);color:var(--ink)}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:fixed;left:12px;top:-80px;z-index:30}.skip:focus{top:12px}
+.rail{position:sticky;top:0;z-index:20;background:var(--sand);height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:20px}
+.rail b{font:600 16px Unbounded,sans-serif;letter-spacing:-.02em}
+.rail b a{text-decoration:none}
+.rail nav{display:flex;gap:4px}
+.rail nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px}
+.rail nav a:hover{text-decoration:underline}
+.rail nav a[aria-current]{background:var(--ink);color:var(--white);text-decoration:none}
+@media(max-width:640px){.rail{padding-inline:8px;justify-content:center}.rail b{display:none}.rail nav{gap:0}.rail nav a{padding:0 11px;font-size:15px}}
+</style>
+<a class="btn skip" href="#about">Skip to content</a>
+<header class="rail">
+  <b><a href="#top">Nabeel Anwar</a></b>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<style>
+.table{position:relative;background:var(--blue);color:var(--white);border:16px solid var(--sand);border-top:0;height:calc(100svh - 60px);min-height:600px;max-height:940px;overflow:hidden}
+.table canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.say{position:absolute;left:clamp(24px,5vw,80px);top:50%;transform:translateY(-54%);width:min(46%,600px);display:grid;gap:22px;pointer-events:none}
+.say a{pointer-events:auto}
+.say h1{font-size:clamp(40px,6.1vw,86px);line-height:1}
+.say p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;max-width:30em}
+.cue{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:none;touch-action:none;cursor:grab}
+.cue:active{cursor:grabbing}
+.tip{position:absolute;left:0;top:0;font-size:15px;font-weight:600;width:120px;text-align:center;line-height:1.25;pointer-events:none}
+.score{pointer-events:auto;justify-self:start;display:flex;align-items:center;gap:14px;white-space:nowrap;font-weight:600;font-size:16px;background:var(--deep);border-radius:99px;padding:4px 4px 4px 20px}
+.score.off{visibility:hidden}.tip[hidden]{display:none}
+.score .btn{min-height:44px;padding:6px 18px}
+@media(max-width:899px){
+  .table{border-width:10px;height:auto;min-height:0;max-height:none;padding:34px 18px 0}
+  .say{position:relative;left:0;top:0;transform:none;width:auto;gap:16px}
+  .table::after{content:"";display:block;height:500px}
+}
+</style>
+<section class="table" id="top" aria-label="Introduction">
+  <canvas aria-hidden="true"></canvas>
+  <div class="say">
+    <h1>Nabeel Anwar</h1>
+    <p>Software developer with a maths degree. Break the rack of things I work with, then try the apps I've built further down.</p>
+    <div class="row"><a class="btn light" href="#projects">Try the apps</a><a class="btn line" href="#contact">Get in touch</a></div>
+    <div class="score off"><span aria-live="polite"></span><button class="btn light" type="button">Rack again</button></div>
+  </div>
+  <button class="cue" aria-label="Cue ball. Press Enter to shoot at the nearest ball, or drag back and let go."></button>
+  <div class="tip">Pull the white ball back, let go</div>
+</section>
+
+<style>
+.about{padding-block:clamp(72px,10vw,140px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about img{width:100%;max-width:400px;height:auto;aspect-ratio:1;border-radius:50%;display:block;object-fit:cover}
+.about .text{display:grid;gap:20px}
+.kinds{margin:12px 0 4px;display:grid;gap:14px 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kinds dt{font-weight:700;display:flex;align-items:center;gap:10px}
+.kinds dt i{width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
+.kinds dd{margin:0 0 0 28px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about img{max-width:260px}.kinds{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <img src="img/nabeel.webp" width="400" height="400" alt="Nabeel Anwar in a white shirt and patterned tie">
+    <div class="text">
+      <h2>Maths first, then code</h2>
+      <p>I studied mathematics at the University of Leicester, and it was during my degree that I found my passion for coding. After graduating I joined the Northcoders bootcamp to learn JavaScript and how software teams really work: pair programming, daily stand-ups and code review.</p>
+      <p>Since then I've built websites at AT Telecom and fine-tuned large language models at BIKAL. I like problems I can research, break down and solve, whether that's in a language I know or one I'm still picking up.</p>
+      <dl class="kinds">
+        <div><dt><i style="--c:var(--red)"></i>Front end</dt><dd>JavaScript, HTML, React, React Native</dd></div>
+        <div><dt><i style="--c:var(--sand)"></i>Back end</dt><dd>Node.js, Express, PostgreSQL, REST APIs</dd></div>
+        <div><dt><i style="--c:var(--ink)"></i>Python and tooling</dt><dd>Python, Docker, Linux, Slurm, Git</dd></div>
+        <div><dt><i style="--c:var(--yellow)"></i>Testing</dt><dd>Cypress, Jest</dd></div>
+      </dl>
+      <div class="row"><a class="btn" id="cv" href="Nabeel-CV.pdf" target="_blank" rel="noopener">View my CV</a><a class="btn line" href="https://github.com/Nabeel-Anwar1" target="_blank" rel="noopener">GitHub</a><a class="btn line" href="https://www.linkedin.com/in/nabeel-anwar/" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{background:var(--sand);padding-block:clamp(72px,9vw,120px)}
+.exp h2{max-width:14em}
+.exp .lead{margin-top:16px;max-width:36em}
+.path{position:relative;margin-top:40px;display:grid;grid-auto-rows:1fr;list-style:none;padding:0}
+.path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stop{display:grid;grid-template-columns:minmax(0,1fr) 34% minmax(0,1fr);align-items:center;padding-block:36px;min-height:300px}
+.stop .job{display:grid;gap:8px;padding-inline:0 36px}
+.stop .when{font:600 clamp(24px,3.2vw,42px)/1.1 Unbounded,sans-serif;letter-spacing:-.03em;grid-column:3;padding-left:36px}
+.stop:nth-of-type(even) .job{grid-column:3;padding-inline:36px 0}
+.stop:nth-of-type(even) .when{grid-column:1;grid-row:1;padding:0 36px 0 0;text-align:right}
+.stop .role{font-weight:700}
+.cush{fill:var(--blue);transition:fill .3s}.cush.hit{fill:var(--red)}
+@media(max-width:760px){
+  .stop,.stop:nth-of-type(even){grid-template-columns:64px minmax(0,1fr);padding-block:22px;align-content:center;min-height:0;gap:6px 22px}
+  .stop .when,.stop:nth-of-type(even) .when{grid-column:2;grid-row:1;padding:0;text-align:left;font-size:21px}
+  .stop .job,.stop:nth-of-type(even) .job{grid-column:2;grid-row:2;padding:0}
+}
+</style>
+<section class="exp" id="experience">
+  <div class="wrap">
+    <h2>From a maths degree to AI, and into the classroom</h2>
+    <p class="lead">Keep scrolling and follow the ball. It leaves each cushion at the angle it arrived.</p>
+    <ol class="path" id="path">
+      <li class="stop"><div class="when">2019 to 2022</div><div class="job"><h3>University of Leicester</h3><p class="role">BSc Mathematics</p><p>Learned to break complex ideas down and explain them, including teaching in a high school as part of the Communicating Mathematics module. Earned the Leicester Award Gold.</p></div></li>
+      <li class="stop"><div class="when">Aug to Dec 2022</div><div class="job"><h3>Northcoders</h3><p class="role">Trainee software engineer</p><p>A 13-week full-stack JavaScript bootcamp: PostgreSQL, APIs, test-driven development, Git and Agile, finishing with a team-built mobile app.</p></div></li>
+      <li class="stop"><div class="when">May 2023 to Apr 2024</div><div class="job"><h3>AT Telecom Ltd</h3><p class="role">Junior web developer</p><p>Built and deployed a responsive web app with React, Node.js and Express, and wrote its automated Cypress test suite.</p></div></li>
+      <li class="stop"><div class="when">May to Sept 2024</div><div class="job"><h3>BIKAL</h3><p class="role">AI engineer</p><p>Fine-tuned large language models for internal chatbots, built retrieval-augmented generation pipelines and prepared the question-and-answer datasets used for training.</p></div></li>
+      <li class="stop"><div class="when">Now</div><div class="job"><h3>Dubai</h3><p class="role">Teaching maths</p><p>Earned my PGCE at the University of Leeds, then moved to the UAE to start my career in the classroom, helping students break complex ideas down for themselves.</p></div></li>
+      <svg aria-hidden="true"></svg>
+    </ol>
+  </div>
+</section>
+
+<style>
+.proj{padding-block:clamp(72px,9vw,128px);background:var(--bg);color:var(--fg)}
+.under{background:var(--u)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.grid.flip .text{order:2}
+.proj .text{display:grid;gap:18px}
+.proj .text p{max-width:36em}
+.proj .made{font-weight:600}
+.head{padding-top:clamp(72px,9vw,128px)}
+.head p{margin-top:16px;max-width:36em}
+.phone{width:min(330px,100%);height:620px;margin-inline:auto;background:var(--white);color:var(--ink);border:10px solid var(--ink);border-radius:44px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.proj.dark .phone{border-color:var(--white)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.grid.flip .text{order:0}}
+
+/* Snooker Scorer */
+.ss button{border:0}
+.ss .side{flex:10;display:grid;place-content:center;position:relative;width:100%;font:500 116px/1 "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums}
+.ss .side small{position:absolute;right:18px;bottom:12px;font-size:16px}
+.ss .side span{position:absolute;left:18px;top:16px;font-size:16px;font-weight:600}
+.ss .a{background:#6f8df0}.ss .b{background:var(--sand)}
+.ss .diff{flex:2;display:grid;place-content:center;font-size:20px;font-weight:600}
+.ss .reset{min-height:46px;background:none;font-weight:600}
+.pad{position:absolute;inset:0;background:var(--white);padding:22px 18px;display:grid;gap:9px;align-content:center;justify-items:center;transform:translateY(101%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.pad.open{transform:none;visibility:visible}
+.pad output{width:100%;height:64px;border:2px solid var(--ink);border-radius:12px;display:grid;place-content:center;font-size:36px;font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(3,68px);gap:9px 14px}
+.keys button{height:68px;border-radius:50%;background:var(--sky);font-size:24px;font-weight:600}
+.keys button:last-child{grid-column:2}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}
+.acts button{min-height:46px;border-radius:99px;font-weight:600;background:var(--sky)}
+.acts [data-a=add]{background:var(--ink);color:var(--white)}
+details{border-top:2px solid currentColor;padding-top:14px}
+summary{font-weight:700;cursor:pointer;min-height:36px}
+details p{margin-top:10px}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.shots figure{margin:0;font-size:14px;line-height:1.35}
+.shots img{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:10px;display:block;margin-bottom:8px;background:var(--sky)}
+@media(max-width:520px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="wrap head" id="projects">
+  <h2>Four projects, all working here</h2>
+  <p>I've rebuilt a small version of each app inside this page, so there's nothing to install. Tap, type and play.</p>
+</div>
+
+<section class="proj" id="snookerscorer" style="--bg:var(--white);--fg:var(--ink)">
+  <div class="wrap grid">
+    <div class="text">
+      <h3>Snooker Scorer</h3>
+      <p>A friend was scoring his snooker games with pen, paper and mental arithmetic. I couldn't find a simple app for it on the Play Store, so I made one from his Figma design.</p>
+      <p>Tap a player's half to add or remove points. The number in the middle is the gap between you, and starting a new frame gives the last one to whoever was ahead.</p>
+      <p class="made">React Native and Expo</p>
+      <div class="row"><a class="btn" href="https://github.com/Nabeel-Anwar1/SnookerScorer" target="_blank" rel="noopener">Code on GitHub</a></div>
+      <details><summary>How I made it</summary>
+        <p>The two scores are Pressables rather than Buttons, because I wanted full control of how they looked. Tapping one opens a modal, something I'd learned on a group project, holding a calculator I built from scratch: each number key updates the display with useState, and add, remove and new game each have their own function.</p>
+        <div class="shots">
+          <figure><img src="img/figma-1.webp" alt="Figma design of the score screen" loading="lazy">The design I was given</figure>
+          <figure><img src="img/figma-2.webp" alt="Figma design of the calculator popup" loading="lazy">Its calculator popup</figure>
+          <figure><img src="img/app-1.webp" alt="Score screen running on an Android emulator" loading="lazy">The app I built</figure>
+          <figure><img src="img/app-2.webp" alt="Calculator running on an Android emulator" loading="lazy">Entering a score</figure>
+        </div>
+      </details>
+    </div>
+    <div class="phone ss" id="ss" aria-label="Snooker Scorer, working demo" role="group">
+      <button class="side a" data-p="0" type="button"></button>
+      <div class="diff" aria-live="polite"></div>
+      <button class="side b" data-p="1" type="button"></button>
+      <button class="reset" type="button">Reset match</button>
+      <div class="pad" role="dialog" aria-label="Enter points">
+        <b></b><output>0</output>
+        <div class="keys"></div>
+        <div class="acts"><button type="button" data-a="add">Add</button><button type="button" data-a="sub">Remove</button><button type="button" data-a="new">New frame</button><button type="button" data-a="x">Close</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.match{padding:20px 14px;gap:14px}
+.match .top{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.cards{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cards button{border:0;border-radius:12px;background:var(--sky);font-size:14px;font-weight:600;padding:2px;transition:background .2s,transform .2s}
+.cards .on{background:var(--yellow);transform:scale(1.05)}
+.cards .done{background:var(--ink);color:var(--white)}
+.cards .no{background:var(--red);color:var(--white)}
+.match .btn{width:100%}
+</style>
+<div class="under" style="--u:var(--white)">
+<section class="proj dark ball" id="learncutchi" style="--bg:var(--red);--fg:var(--white)">
+  <div class="wrap grid flip">
+    <div class="text">
+      <h3>LearnCutchi</h3>
+      <p>Generations ago my family moved from India to different parts of East Africa. Out of that came Cutchi, a mix of Kutch and Swahili that we still speak today.</p>
+      <p>My brother and I are building an app to help people learn it. This is its word game: tap an English word, then the Cutchi word that means the same.</p>
+      <p class="made">React Native and Expo, in progress</p>
+      <div class="row"><a class="btn light" href="https://github.com/Nabeel-Fayaz/LearnCutchi" target="_blank" rel="noopener">Code on GitHub</a></div>
+    </div>
+    <div class="phone match" id="match" role="group" aria-label="Cutchi matching game">
+      <div class="top"><span aria-live="polite"></span><span></span></div>
+      <div class="cards"></div>
+      <button class="btn" type="button">Shuffle and restart</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.wn .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--ink)}
+.wn .tabs button{border:0;background:none;min-height:54px;font-weight:600}
+.wn .tabs [aria-pressed=true]{background:var(--ink);color:var(--white)}
+.wn ul{list-style:none;margin:0;padding:14px;flex:1;overflow-y:auto;display:grid;gap:10px;align-content:start}
+.wn li{background:var(--sky);border-radius:16px;padding:12px 14px;display:grid;gap:8px;line-height:1.35;overflow-wrap:anywhere}
+.wn li small{font-size:14px}
+.wn .do{display:flex;gap:8px}
+.wn .do button{min-height:44px;border:0;border-radius:99px;padding:0 14px;font-weight:600;font-size:15px;background:var(--white)}
+.wn .do .go{background:var(--blue);color:var(--white)}
+.wn .stars button{border:0;background:none;padding:0;width:44px;height:44px;font-size:28px;line-height:1;color:var(--blue)}
+.wn form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 14px 18px;border-top:2px solid var(--sky)}
+.wn input,.wn select{min-height:46px;border:2px solid var(--ink);border-radius:12px;padding:0 10px;background:var(--white);font-size:16px;width:100%}
+.wn form input{grid-column:1/-1}
+.wn form .btn{min-height:46px}
+</style>
+<div class="under" style="--u:var(--red)">
+<section class="proj ball" id="whynot" style="--bg:var(--yellow);--fg:var(--ink)">
+  <div class="wrap grid">
+    <div class="text">
+      <h3>Why Not?</h3>
+      <p>An app for the things you want to do before you kick the bucket. We wanted more of a "why not?" attitude: be more spontaneous and push past your comfort zone.</p>
+      <p>Add a goal to your list. When you complete it, it turns into a story with a rating. In the full app other people can read those stories, message you and find events nearby.</p>
+      <p class="made">React Native and Firebase, built as a team at Northcoders</p>
+      <div class="row"><a class="btn" href="https://github.com/WhyNotNorthcoders/WhyNot" target="_blank" rel="noopener">Code on GitHub</a></div>
+    </div>
+    <div class="phone wn" id="wn" role="group" aria-label="Bucket list demo">
+      <div class="tabs"><button type="button" data-t="list" aria-pressed="true">Bucket list</button><button type="button" data-t="story" aria-pressed="false">Stories</button></div>
+      <ul aria-live="polite"></ul>
+      <form><input id="wnTitle" aria-label="New goal" placeholder="Something you want to do" maxlength="60" required><select id="wnCat" aria-label="Category"><option>Travel</option><option>Adventure</option><option>Learning</option><option>Food</option></select><button class="btn">Add goal</button></form>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.bd{background:var(--white);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,36px);margin-top:44px}
+.bd .bar{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.bd label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.bd select{min-height:46px;border:2px solid var(--ink);border-radius:12px;padding:0 12px;background:var(--white);font-size:16px}
+.bd ul{list-style:none;margin:0;padding:0}
+.bd li{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:6px 24px;align-items:center;padding:14px 0;border-top:2px solid var(--sky);line-height:1.35}
+.bd li b{font-size:18px}
+.bd li button{border:0;border-radius:99px;min-height:44px;min-width:104px;background:var(--sky);font-weight:600;font-variant-numeric:tabular-nums}
+.bd li button[aria-pressed=true]{background:var(--blue);color:var(--white)}
+.bd .note{font-size:15px;margin-top:16px}
+@media(max-width:640px){.bd li{grid-template-columns:minmax(0,1fr) auto}.bd li .cat{grid-row:2}.bd li button{grid-column:2;grid-row:1/3}}
+</style>
+<div class="under" style="--u:var(--yellow)">
+<section class="proj dark ball" id="boardtodeath" style="--bg:var(--ink);--fg:var(--white)">
+  <div class="wrap">
+    <div class="grid" style="align-items:end">
+      <div class="text">
+        <h3>Board To Death</h3>
+        <p>A review site for board games. I built both halves: a tested Express and PostgreSQL API, and the React site that reads from it. Filter by category, sort the list and vote for the reviews you like.</p>
+      </div>
+      <div class="text">
+        <p class="made">React, Express, PostgreSQL and Jest</p>
+        <div class="row"><a class="btn light" href="https://github.com/Nabeel-Anwar1/NC-GAMES" target="_blank" rel="noopener">Front end code</a><a class="btn line" href="https://github.com/Nabeel-Anwar1/nc_games_host" target="_blank" rel="noopener">API code</a></div>
+      </div>
+    </div>
+    <div class="bd" id="bd">
+      <div class="bar">
+        <label>Category<select id="bdCat"></select></label>
+        <label>Sort by<select id="bdSort"><option value="votes">Most votes</option><option value="title">Title</option><option value="designer">Designer</option></select></label>
+      </div>
+      <ul></ul>
+      <p class="note">Showing reviews from the project's sample database. Votes here stay on your screen.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.contact{padding-block:clamp(80px,10vw,140px);background:var(--blue);color:var(--white);border:16px solid var(--sand);border-block:0}
+.contact .grid{align-items:start}
+.contact .text{display:grid;gap:22px}
+.big{font:600 clamp(17px,2.1vw,26px)/1.3 Unbounded,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.contact form,.sent{background:var(--white);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,36px);display:grid;gap:16px}
+.contact label{display:grid;gap:6px;font-weight:600}
+.contact input,.contact textarea{border:2px solid var(--ink);border-radius:12px;padding:11px 14px;font-size:16px;width:100%;background:var(--white)}
+.contact textarea{min-height:140px;resize:vertical}
+.sent[hidden],.contact form[hidden]{display:none}
+.sent pre{white-space:pre-wrap;font:inherit;background:var(--sky);border-radius:12px;padding:14px;margin:0;overflow-wrap:anywhere}
+.foot{background:var(--sand);padding:22px 20px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;font-weight:600}
+.foot a{display:flex;align-items:center;min-height:44px}
+@media(max-width:899px){.contact{border-width:10px;border-block:0}}
+</style>
+<div class="under" style="--u:var(--ink)">
+<section class="contact ball" id="contact">
+  <div class="wrap grid">
+    <div class="text">
+      <h2>Your shot</h2>
+      <p>Got a role, a project or a question about something on this page? Send me a message, or reach me directly.</p>
+      <a class="big" href="mailto:nabeel.anwar01@gmail.com">nabeel.anwar01@gmail.com</a>
+      <a class="big" href="tel:+447897897683">07897 897683</a>
+      <div class="row"><button class="btn line" id="copy" type="button">Copy email address</button></div>
+    </div>
+    <div>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="website" id="form">
+        <input type="hidden" name="form-name" value="contact">
+        <label class="sr" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>Your name<input id="fName" name="name" autocomplete="name" required></label>
+        <label>Your email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+        <label>Message<textarea id="fMsg" name="message" required></textarea></label>
+        <button class="btn">Send message</button>
+      </form>
+      <div class="sent" id="sent" tabindex="-1" hidden></div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer class="foot"><span style="display:flex;align-items:center">Nabeel Anwar</span><a href="https://github.com/Nabeel-Anwar1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/nabeel-anwar/" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to the table</a></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- The table: 15 skills, real collisions ---------- */
+{
+const box=$('.table'),cv=$('canvas',box),g=cv.getContext('2d'),cue=$('.cue'),tip=$('.tip'),score=$('.score'),say=$('.say');
+const C={red:['#c91d32','#fff'],sand:['#f4a460','#0d1433'],ink:['#0d1433','#fff'],yellow:['#ffd23f','#0d1433']};
+const skills=[['React','red'],['Python','ink'],['Node.js','sand'],['Jest','yellow'],['Docker','ink'],['JavaScript','red'],['Express','sand'],['HTML','red'],['Git','ink'],['Cypress','yellow'],['Linux','ink'],['Postgres','sand'],['React Native','red'],['Slurm','ink'],['REST APIs','sand']];
+let W,H,R,balls=[],pockets=[],block,aim=null,run=false,shown=true,last=0,potted=0;
+function rack(){
+  W=box.clientWidth;H=box.clientHeight;
+  const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+  const wide=innerWidth>=900;
+  R=wide?clamp(Math.min(W*.03,H*.055),28,42):clamp(W*.083,26,36);
+  block={x:say.offsetLeft-10,y:wide?say.offsetTop-say.offsetHeight*.54-10:say.offsetTop-10,w:say.offsetWidth+20,h:say.offsetHeight+20};
+  const s=R*2+.6,h=s*.866;balls=[];potted=0;
+  const cx=wide?W*.56:W/2, cy=wide?H*.5:block.y+block.h+R+34;
+  balls.push({x:cx,y:cy,vx:0,vy:0,cue:1,hx:cx,hy:cy});
+  let k=0;
+  for(let r=0;r<5;r++)for(let i=0;i<=r;i++){
+    const off=(i-r/2)*s,[t,c]=skills[k++];
+    balls.push(wide?{x:W*.68+r*h,y:H*.5+off,vx:0,vy:0,t,c}:{x:W/2+off,y:cy+R*3+42+r*h,vx:0,vy:0,t,c});
+  }
+  pockets=[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>({x,y,r:R*1.5,c:R*1.72}));
+  if(wide)pockets.push({x:W/2,y:0,r:R*1.2,c:R*1.12},{x:W/2,y:H,r:R*1.2,c:R*1.12});
+  score.classList.add('off');tip.hidden=false;place();draw();
+}
+function place(){
+  const b=balls[0],S=Math.max(R*2,56);
+  cue.style.cssText=`width:${S}px;height:${S}px;transform:translate(${b.x-S/2}px,${b.y-S/2}px)`;
+  const wide=innerWidth>=900;
+  tip.style.transform=wide?`translate(${b.x-60}px,${b.y+R+14}px)`:`translate(${Math.min(b.x+R+12,W-126)}px,${b.y-18}px)`;
+}
+function ball(b,z=1){
+  const r=R*z;
+  g.fillStyle='rgba(13,20,51,.35)';g.beginPath();g.ellipse(b.x+r*.14,b.y+r*.2,r,r,0,0,7);g.fill();
+  const [bg,fg]=b.cue?['#fff','#0d1433']:C[b.c];
+  g.fillStyle=bg;g.beginPath();g.arc(b.x,b.y,r,0,7);g.fill();
+  g.save();g.clip();
+  g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.rect(b.x-r,b.y-r,2*r,2*r);g.moveTo(b.x-r*.16+r*1.04,b.y-r*.18);g.arc(b.x-r*.16,b.y-r*.18,r*1.04,0,Math.PI*2);g.fill('evenodd');
+  g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(b.x-r*.38,b.y-r*.62,r*.22,r*.11,-.6,0,7);g.fill();g.restore();
+  if(b.t){
+    const w=b.t.split(' '),f=Math.max(10,R*(b.t.length>8&&w.length<2?.33:.36));
+    g.fillStyle=fg;g.font=`700 ${f}px "Instrument Sans",sans-serif`;g.textAlign='center';g.textBaseline='middle';
+    w.forEach((t,i)=>g.fillText(t,b.x,b.y+(i-(w.length-1)/2)*f*1.1+1));
+  }
+}
+function draw(){
+  g.clearRect(0,0,W,H);
+  for(const p of pockets){g.fillStyle='#0d1433';g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
+  const c=balls[0];
+  if(aim&&aim.p>4){
+    const ux=Math.cos(aim.a),uy=Math.sin(aim.a);
+    let far=Math.hypot(W,H),hit=null;
+    for(const b of balls)if(!b.cue&&!b.out){const dx=b.x-c.x,dy=b.y-c.y,t=dx*ux+dy*uy,q=dx*dx+dy*dy-t*t;if(t>0&&q<4*R*R){const e=t-Math.sqrt(4*R*R-q);if(e<far){far=e;hit=b}}}
+    if(!hit)for(const [v,u,m] of [[c.x,ux,W],[c.y,uy,H]])if(u)far=Math.min(far,((u>0?m-R:R)-v)/u);
+    g.strokeStyle='#fff';g.lineWidth=2.5;g.setLineDash([2,10]);g.lineCap='round';
+    g.beginPath();g.moveTo(c.x+ux*R,c.y+uy*R);g.lineTo(c.x+ux*far,c.y+uy*far);g.stroke();g.setLineDash([]);
+    g.beginPath();g.arc(c.x+ux*far,c.y+uy*far,R,0,7);g.stroke();
+    const o=R+8+aim.p*.5;g.lineWidth=9;g.strokeStyle='#f4a460';
+    g.beginPath();g.moveTo(c.x-ux*o,c.y-uy*o);g.lineTo(c.x-ux*(o+320),c.y-uy*(o+320));g.stroke();
+    g.strokeStyle='#fff';g.beginPath();g.moveTo(c.x-ux*o,c.y-uy*o);g.lineTo(c.x-ux*(o+10),c.y-uy*(o+10));g.stroke();
+  }
+  for(const b of balls)if(!b.out)ball(b);else if(b.z>0)ball(b,b.z);
+}
+function wallBox(b){
+  const n=block,px=clamp(b.x,n.x,n.x+n.w),py=clamp(b.y,n.y,n.y+n.h);let dx=b.x-px,dy=b.y-py,d=Math.hypot(dx,dy);
+  if(d>=R)return;
+  if(!d){const l=b.x-n.x,r=n.x+n.w-b.x,t=b.y-n.y,m=n.y+n.h-b.y,k=Math.min(l,r,t,m);if(k===r){dx=1;dy=0;b.x=n.x+n.w}else if(k===m){dx=0;dy=1;b.y=n.y+n.h}else if(k===l){dx=-1;dy=0;b.x=n.x}else{dx=0;dy=-1;b.y=n.y}d=1;b.x+=dx*R;b.y+=dy*R}
+  else{b.x=px+dx/d*R;b.y=py+dy/d*R}
+  dx/=d;dy/=d;const v=b.vx*dx+b.vy*dy;if(v<0){b.vx-=1.8*v*dx;b.vy-=1.8*v*dy}
+}
+function step(dt){
+  const f=Math.exp(-.85*dt),live=balls.filter(b=>!b.out);
+  for(const b of live){
+    b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=f;b.vy*=f;
+    const s=Math.hypot(b.vx,b.vy);if(s<7)b.vx=b.vy=0;else{const k=Math.max(0,1-26*dt/s);b.vx*=k;b.vy*=k}
+    if(pockets.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<p.c)){
+      if(b.cue){b.vx=b.vy=0;b.x=b.hx;b.y=b.hy;let n=0;while(live.some(o=>o!==b&&Math.hypot(o.x-b.x,o.y-b.y)<2*R)&&n++<60)b.y=R+Math.random()*(H-2*R)}
+      else{b.out=1;b.z=1;potted++}
+      continue;
+    }
+    if(b.x<R){b.x=R;b.vx=Math.abs(b.vx)*.86}if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx)*.86}
+    if(b.y<R){b.y=R;b.vy=Math.abs(b.vy)*.86}if(b.y>H-R){b.y=H-R;b.vy=-Math.abs(b.vy)*.86}
+    wallBox(b);
+  }
+  for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){
+    const a=live[i],b=live[j];if(a.out||b.out)continue;
+    let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;if(d>=2*R)continue;
+    dx/=d;dy/=d;const o=(2*R-d)/2;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o;
+    const v=(a.vx-b.vx)*dx+(a.vy-b.vy)*dy;if(v>0){const k=v*.97;a.vx-=k*dx;a.vy-=k*dy;b.vx+=k*dx;b.vy+=k*dy}
+  }
+}
+function tell(){score.classList.remove('off');const s=potted===15?'Table cleared':`${potted} of 15 potted`,el=$('span',score);if(el.textContent!==s)el.textContent=s}
+function loop(t){
+  const dt=Math.min(.033,(t-last)/1000||.016);last=t;
+  for(let i=0;i<6;i++)step(dt/6);
+  let on=false;for(const b of balls){if(b.out){if(b.z>0){b.z-=dt*5;on=true}}else if(b.vx||b.vy)on=true}
+  draw();place();tell();
+  if(on&&shown)requestAnimationFrame(loop);else{run=false;cue.style.visibility='visible'}
+}
+function go(){if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}}
+function shoot(a,p){const b=balls[0],v=p*Math.max(W,H)/62;b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v;tip.hidden=true;go()}
+const pull=e=>{const r=box.getBoundingClientRect(),b=balls[0],x=e.clientX-r.left-box.clientLeft,y=e.clientY-r.top-box.clientTop;return{a:Math.atan2(b.y-y,b.x-x),p:Math.min(150,Math.hypot(b.x-x,b.y-y))}};
+cue.addEventListener('pointerdown',e=>{if(run)return;cue.setPointerCapture(e.pointerId);aim={a:0,p:0}});
+cue.addEventListener('pointermove',e=>{if(aim){aim=pull(e);draw()}});
+cue.addEventListener('pointerup',e=>{if(!aim)return;const s=pull(e);aim=null;s.p>12?shoot(s.a,s.p):draw()});
+cue.addEventListener('pointercancel',()=>{aim=null;draw()});
+cue.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(run)return;
+  const c=balls[0],n=balls.filter(b=>!b.cue&&!b.out).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];if(n)shoot(Math.atan2(n.y-c.y,n.x-c.x)+.02,150)});
+$('button',score).onclick=()=>{rack();cue.focus({preventScroll:true})};
+let w0=0;new ResizeObserver(()=>{if(box.clientWidth!==w0||Math.abs(box.clientHeight-H)>120){w0=box.clientWidth;rack()}}).observe(box);
+new IntersectionObserver(([e])=>{shown=e.isIntersecting;if(shown&&balls.some(b=>b.vx||b.vy))go()}).observe(box);
+document.fonts?.ready.then(()=>{if(!run&&!potted)rack()});
+}
+
+/* ---------- Scroll: the ball on the career path, and balls that grow into sections ---------- */
+{
+const path=$('#path'),svg=$('svg',path),stops=$$('.stop',path);let pts=[],r=13;
+function build(){
+  const w=path.clientWidth,h=path.clientHeight,small=innerWidth<=760,x0=small?r+8:w*.33+r+8,x1=small?64-r-8+8:w*.67-r-8;
+  pts=[[(x0+x1)/2,0]];const bars=[];
+  stops.forEach((s,i)=>{const y=s.offsetTop+s.offsetHeight/2,L=i%2===0;pts.push([L?x0:x1,y]);bars.push(`<rect class="cush" x="${L?x0-r-8:x1+r}" y="${y-42}" width="8" height="84" rx="4"/>`)});
+  pts.push([(x0+x1)/2,h]);
+  const d=pts.map(p=>p.join()).join(' ');
+  svg.innerHTML=`<polyline points="${d}" fill="none" stroke="#0d1433" stroke-opacity=".3" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round"/><polyline class="ink" fill="none" stroke="#0d1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${bars.join('')}<g class="roll"><circle r="${r}" fill="#fff"/><circle cx="${r*.45}" r="3.5" fill="#c91d32"/></g>`;
+}
+const balls=$$('.ball'),links=$$('.rail nav a'),secs=links.map(a=>$(a.hash));
+let due=false;
+function paint(){
+  due=false;const vh=innerHeight;
+  if(pts.length){
+    const y=calm?path.clientHeight:clamp(vh*.62-path.getBoundingClientRect().top,0,path.clientHeight);
+    let i=1;while(i<pts.length-1&&pts[i][1]<y)i++;
+    const [ax,ay]=pts[i-1],[bx,by]=pts[i],t=clamp((y-ay)/(by-ay),0,1),x=ax+(bx-ax)*t;
+    $('.ink',svg).setAttribute('points',[...pts.slice(0,i),[x,y]].map(p=>p.join()).join(' '));
+    $('.roll',svg).setAttribute('transform',`translate(${x} ${y}) rotate(${y*2.2})`);
+    $$('.cush',svg).forEach((c,k)=>c.classList.toggle('hit',pts[k+1][1]<=y+1));
+  }
+  if(!calm)for(const s of balls){
+    const top=s.parentNode.getBoundingClientRect().top,p=clamp((vh-top)/(vh*.72),0,1);
+    if(p>=1||p<=0){s.style.clipPath=p>=1?'none':'circle(0 at 50% 0)';continue}
+    const full=Math.hypot(innerWidth/2,vh);
+    const rad=34+(full-34)*p**2.4,q=clamp((p-.5)/.5,0,1),e=q*q*(3-2*q);
+    s.style.clipPath=`circle(${rad}px at 50% ${(rad+20)*(1-e)+vh*.1*e}px)`;
+  }
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.4)cur=i});
+  links.forEach((a,i)=>i===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+}
+const ask=()=>{if(!due){due=true;requestAnimationFrame(paint)}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+new ResizeObserver(()=>{build();ask()}).observe(path);
+}
+
+/* ---------- Snooker Scorer ---------- */
+{
+const el=$('#ss'),pad=$('.pad',el),out=$('output',pad),sides=$$('.side',el),diff=$('.diff',el);
+let s=[0,0],f=[0,0],who=0,n='';
+$('.keys',pad).innerHTML=[1,2,3,4,5,6,7,8,9,0].map(k=>`<button type="button">${k}</button>`).join('');
+const show=m=>{sides.forEach((b,i)=>{b.innerHTML=`<span>Player ${i+1}</span>${s[i]}<small>Frames: ${f[i]}</small>`;b.setAttribute('aria-label',`Player ${i+1}: ${s[i]} points, ${f[i]} frames. Change score`)});diff.textContent=m||(s[0]===s[1]?'Level':`Player ${s[0]>s[1]?1:2} leads by ${Math.abs(s[0]-s[1])}`)};
+const close=()=>{pad.classList.remove('open');n='';out.textContent=0;sides[who].focus({preventScroll:true})};
+sides.forEach(b=>b.onclick=()=>{who=+b.dataset.p;$('b',pad).textContent=`Player ${who+1}`;pad.classList.add('open');setTimeout(()=>$('.keys button',pad).focus({preventScroll:true}),60)});
+$('.keys',pad).onclick=e=>{const b=e.target.closest('button');if(b&&n.length<3){n=String(+(n+b.textContent));out.textContent=n}};
+$('.acts',pad).onclick=e=>{const a=e.target.dataset.a;if(!a)return;let m='';
+  if(a==='add')s[who]+=+n;if(a==='sub')s[who]=Math.max(0,s[who]-n);
+  if(a==='new'){m=s[0]===s[1]?'Frame drawn':`Frame to player ${s[0]>s[1]?1:2}`;if(s[0]!==s[1])f[s[0]>s[1]?0:1]++;s=[0,0]}
+  close();show(m)};
+pad.onkeydown=e=>{if(e.key==='Escape')close();else if(/^\d$/.test(e.key)&&n.length<3){n=String(+(n+e.key));out.textContent=n}};
+$('.reset',el).onclick=()=>{s=[0,0];f=[0,0];show()};
+show();
+}
+
+/* ---------- LearnCutchi word game (word list from the app) ---------- */
+{
+const el=$('#match'),grid=$('.cards',el),[msg,cnt]=$$('.top span',el);
+const words={door:'darvaajo',window:'bari',milk:'dood',spoon:'chumcho',hat:'topi',pan:'sufforio',clean:'saaf',old:'buddo'};
+let pick=null,done=0,tries=0,lock=false;
+function start(){
+  pick=null;done=tries=0;lock=false;
+  const c=Object.entries(words).flatMap(([e,k])=>[[e,e],[e,k]]);
+  for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}
+  grid.innerHTML=c.map(([k,w])=>`<button type="button" data-k="${k}">${w}</button>`).join('');say('Find the pairs');
+}
+const say=t=>{msg.textContent=t;cnt.textContent=`${done} of 8`};
+grid.onclick=e=>{
+  const b=e.target.closest('button');if(!b||lock||b.classList.contains('done'))return;
+  if(b===pick){b.classList.remove('on');pick=null;return}
+  b.classList.add('on');if(!pick){pick=b;return}
+  const a=pick;pick=null;tries++;
+  if(a.dataset.k===b.dataset.k){[a,b].forEach(x=>{x.className='done'});done++;const k=b.dataset.k;say(done===8?`Done in ${tries} tries`:`${k} is ${words[k]}`)}
+  else{lock=true;[a,b].forEach(x=>x.className='no');say('Not a pair');setTimeout(()=>{[a,b].forEach(x=>x.className='');lock=false},700)}
+};
+$('.btn',el).onclick=start;start();
+}
+
+/* ---------- Why Not? bucket list ---------- */
+{
+const el=$('#wn'),ul=$('ul',el),form=$('form',el);let tab='list',id=3,rate=null;
+let items=[{id:1,t:'See the northern lights',c:'Travel'},{id:2,t:'Learn to make fresh pasta',c:'Food'}],stories=[];
+const star=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function show(){
+  $$('.tabs button',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));form.hidden=tab!=='list';form.style.display=tab==='list'?'':'none';
+  ul.innerHTML=tab==='list'
+    ?items.map(i=>`<li><b>${esc(i.t)}</b><small>${esc(i.c)}</small>${rate===i.id?`<small>How was it?</small><div class="stars">${[1,2,3,4,5].map(n=>`<button type="button" data-r="${n}" data-i="${i.id}" aria-label="${n} out of 5">☆</button>`).join('')}</div>`:`<div class="do"><button type="button" class="go" data-c="${i.id}">Complete</button><button type="button" data-d="${i.id}">Delete</button></div>`}</li>`).join('')||'<li>Your list is empty. Add something you\'ve always wanted to do.</li>'
+    :stories.map(i=>`<li><b>${esc(i.t)}</b><small>${esc(i.c)}</small><span aria-label="${i.r} out of 5" style="color:var(--blue);font-size:22px">${star(i.r)}</span></li>`).join('')||'<li>No stories yet. Complete a goal and it will show up here.</li>';
+}
+$('.tabs',el).onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;rate=null;show()}};
+ul.onclick=e=>{const d=e.target.dataset;
+  if(d.d)items=items.filter(i=>i.id!=d.d);if(d.c)rate=+d.c;
+  if(d.r){const i=items.find(i=>i.id==d.i);items=items.filter(x=>x!==i);stories.unshift({...i,r:+d.r});rate=null;tab='story'}
+  show()};
+form.onsubmit=e=>{e.preventDefault();const t=$('#wnTitle').value.trim();if(!t)return;items.unshift({id:id++,t,c:$('#wnCat').value});form.reset();show();ul.scrollTop=0};
+show();
+}
+
+/* ---------- Board To Death (sample data from the project's API) ---------- */
+{
+const data=[["Scythe; you're gonna need a bigger table!",'Jamey Stegmaier','Engine building',100],["Settlers of Catan: Don't Settle For Less",'Klaus Teuber','Strategy',16],['A truly Quacking Game; Quacks of Quedlinburg','Wolfgang Warsch','Push your luck',10],['Build you own tour de Yorkshire','Asger Harding Granerud','Deck building',10],["That's just what an evil person would say!",'Fiona Lohoar','Hidden roles',8],['JengARRGGGH!','Leslie Scott','Dexterity',5],['Karma Karma Chameleon','Rikki Tahta','Hidden roles',5],['One Night Ultimate Werewolf','Akihisa Okui','Hidden roles',5],['Culture a Love of Agriculture With Agricola','Uwe Rosenberg','Strategy',1]].map(([title,designer,cat,votes])=>({title,designer,cat,votes,up:false}));
+const cat=$('#bdCat'),sort=$('#bdSort'),ul=$('#bd ul');
+cat.innerHTML='<option value="">All categories</option>'+[...new Set(data.map(d=>d.cat))].sort().map(c=>`<option>${c}</option>`).join('');
+const show=()=>{ul.innerHTML=data.filter(d=>!cat.value||d.cat===cat.value).sort((a,b)=>sort.value==='votes'?b.votes-a.votes:a[sort.value].localeCompare(b[sort.value])).map(d=>`<li><div><b>${esc(d.title)}</b><br>Designed by ${esc(d.designer)}</div><span class="cat">${d.cat}</span><button type="button" data-i="${data.indexOf(d)}" aria-pressed="${d.up}" aria-label="Vote for ${esc(d.title)}, ${d.votes+d.up} votes">▲ ${d.votes+d.up}</button></li>`).join('')};
+cat.onchange=sort.onchange=show;
+ul.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;data[i].up=!data[i].up;show();$(`[data-i="${i}"]`,ul).focus({preventScroll:true})};
+show();
+}
+
+/* ---------- Contact ---------- */
+{
+const mail='nabeel.anwar01@gmail.com',form=$('#form'),sent=$('#sent'),copy=$('#copy');
+const clip=async(b,t,was)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked, select it instead'}setTimeout(()=>b.textContent=was,2200)};
+copy.onclick=()=>clip(copy,mail,'Copy email address');
+form.onsubmit=async e=>{
+  e.preventDefault();const d=new FormData(form),btn=$('.btn',form);let ok=false;
+  /* Netlify collects the form once the site is hosted there. Anywhere else, hand over a ready-written email. */
+  if(document.documentElement.dataset.host==='netlify'){btn.textContent='Sending';btn.disabled=true;try{ok=(await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()})).ok}catch{}btn.disabled=false;btn.textContent='Send message'}
+  const text=`${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`,sub=`Message from ${d.get('name')}`;
+  if(ok)sent.innerHTML='<h3>Message sent</h3><p>Thanks for getting in touch. I\'ll reply by email.</p><button type="button" class="btn" data-again>Write another</button>';
+  else sent.innerHTML=`<h3>One more step</h3><p>This hasn't been sent yet. Open it in your email app, or copy it and send it to ${mail}.</p><pre>${esc(text)}</pre><div class="row"><a class="btn" href="mailto:${mail}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(text)}">Open in email</a><button type="button" class="btn line" data-copy>Copy message</button><button type="button" class="btn line" data-again>Edit</button></div>`;
+  if(ok)form.reset();form.hidden=true;sent.hidden=false;sent.focus({preventScroll:true});
+  $('[data-again]',sent).onclick=()=>{sent.hidden=true;form.hidden=false;$('#fMsg').focus({preventScroll:true})};
+  const c=$('[data-copy]',sent);if(c)c.onclick=()=>clip(c,text,'Copy message');
+};
+}
+}
+</script>
+</body>
+</html>
