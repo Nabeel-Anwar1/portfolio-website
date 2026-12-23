@@ -4,31 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nabeel Anwar's portfolio</title>
-<meta name="description" content="Nabeel Anwar is a maths teacher and software developer. Try his apps right on the page.">
+<meta name="description" content="Nabeel Anwar is a maths teacher and software developer. Pull something off the shelf and try his apps right on the page.">
 <meta property="og:title" content="Nabeel Anwar, maths teacher and software developer">
-<meta property="og:description" content="Break the rack, then try the apps.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23d21f34'/><circle cx='11' cy='10' r='4' fill='%23fff' opacity='.7'/></svg>">
-<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:description" content="Pull something off the shelf.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232a1266'/><path d='M6 6h6v18H6z' fill='%23ff5a3c'/><path d='M13 9h5v15h-5z' fill='%23ffc233'/><path d='M20 8l5-1 3 16-5 1z' fill='%237fd3f2'/><path d='M4 24h24v3H4z' fill='%23dccfff'/></svg>">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Unbounded;src:url(fonts/unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
-@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
-/* Colours come from the Snooker Scorer app: royal blue and sandy brown. Red, yellow and ink are the other balls. */
-:root{color-scheme:light;--blue:#2a4bd0;--deep:#1d36a3;--sand:#f4a460;--red:#c91d32;--yellow:#ffd23f;--ink:#0d1433;--white:#fff;--sky:#dde6ff}
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* One idea: everything here came off Nabeel's shelf. Books are skills, the box set is his career, cases are projects.
+   Anybody is used because one family stretches from very narrow to very wide, so every spine can have its own voice. */
+:root{color-scheme:light;--wall:#2a1266;--lilac:#dccfff;--ink:#170a33;--tomato:#ff5a3c;--gold:#ffc233;--aqua:#7fd3f2;--white:#fff;
+--show:Anybody,"Arial Black",sans-serif;
+--blue:#4b2bd1;--sky:#ece5ff;--sand:#f4a460;--red:#c91d32;--yellow:#ffc233}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;line-height:1.1;margin:0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,52px)}
-h3{font-size:clamp(20px,2vw,25px)}
+body{margin:0;background:var(--wall);color:var(--ink);font:18px/1.55 Hanken,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--show);line-height:1;margin:0;font-weight:800;font-stretch:118%;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px)}
+h3{font-size:clamp(28px,3.2vw,42px)}
 p{margin:0;text-wrap:pretty}
 a{color:inherit;text-underline-offset:.2em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:var(--ink);color:var(--white);font-weight:600;text-decoration:none;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;transition:transform .15s}
 .btn:active{transform:scale(.96)}
 .btn.light{background:var(--white);color:var(--ink)}
+.btn.gold{background:var(--gold);color:var(--ink)}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -39,76 +43,108 @@ button{cursor:pointer}
 
 <style>
 .skip{position:fixed;left:12px;top:-80px;z-index:30}.skip:focus{top:12px}
-.rail{position:sticky;top:0;z-index:20;background:var(--sand);height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:20px}
-.rail b{font:600 16px Unbounded,sans-serif;letter-spacing:-.02em}
-.rail b a{text-decoration:none}
-.rail nav{display:flex;gap:4px}
-.rail nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px}
-.rail nav a:hover{text-decoration:underline}
-.rail nav a[aria-current]{background:var(--ink);color:var(--white);text-decoration:none}
-@media(max-width:640px){.rail{padding-inline:8px;justify-content:center}.rail b{display:none}.rail nav{gap:0}.rail nav a{padding:0 11px;font-size:15px}}
+.nav{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--white);height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:20px}
+.nav b{font:800 20px var(--show);font-stretch:118%}
+.nav b a{text-decoration:none}
+.nav nav{display:flex;gap:4px}
+.nav nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;text-decoration:none;font-weight:600}
+.nav nav a:hover{text-decoration:underline}
+.nav nav a[aria-current]{background:var(--gold);color:var(--ink);text-decoration:none}
+@media(max-width:640px){.nav{padding-inline:8px;justify-content:center}.nav b{display:none}.nav nav{gap:0}.nav nav a{padding:0 11px;font-size:16px}}
 </style>
 <a class="btn skip" href="#about">Skip to content</a>
-<header class="rail">
+<header class="nav">
   <b><a href="#top">Nabeel Anwar</a></b>
   <nav aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
 <style>
-.table{position:relative;background:var(--blue);color:var(--white);border:16px solid var(--sand);border-top:0;height:calc(100svh - 60px);min-height:600px;max-height:940px;overflow:hidden}
-.table canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.say{position:absolute;left:clamp(24px,5vw,80px);top:50%;transform:translateY(-54%);width:min(46%,600px);display:grid;gap:22px;pointer-events:none}
-.say a{pointer-events:auto}
-.say h1{font-size:clamp(40px,6.1vw,86px);line-height:1}
-.say p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;max-width:30em}
-.cue{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:none;touch-action:none;cursor:grab}
-.cue:active{cursor:grabbing}
-.tip{position:absolute;left:0;top:0;font-size:15px;font-weight:600;width:120px;text-align:center;line-height:1.25;pointer-events:none}
-.score{pointer-events:auto;justify-self:start;display:flex;align-items:center;gap:14px;white-space:nowrap;font-weight:600;font-size:16px;background:var(--deep);border-radius:99px;padding:4px 4px 4px 20px}
-.score.off{visibility:hidden}.tip[hidden]{display:none}
-.score .btn{min-height:44px;padding:6px 18px}
+.hero{background:var(--wall);color:var(--white);min-height:min(calc(100svh - 60px),900px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-top:clamp(24px,5vh,56px);overflow:hidden}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px clamp(32px,5vw,80px);align-items:center}
+.intro h1{grid-column:1/-1;font-size:clamp(46px,8vw,112px);font-weight:900;line-height:.9}
+.intro .say{display:grid;gap:20px}
+.intro .say p{font-size:clamp(18px,1.5vw,21px);max-width:33em}
+.plate{background:var(--lilac);color:var(--ink);padding:20px 22px;border-radius:6px;min-height:160px;display:grid;gap:6px;align-content:center;justify-items:start}
+.plate b{font:800 clamp(24px,2.3vw,32px)/1.05 var(--show)}
+.plate a{font-weight:700;min-height:32px}
+.shelf{container-type:inline-size;--k:.93;--hh:.84;margin-inline:auto;width:min(1500px,100%);padding-inline:1.5vw}
+.boards{display:flex;align-items:flex-end}
+.grp{display:flex;flex-direction:column;flex:none}
+.grp:nth-child(1){flex:43}.grp:nth-child(2){flex:29}.grp:nth-child(3){flex:30}
+.things{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--k)*.12cqw);height:calc(var(--hh)*28cqw);padding-top:calc(var(--hh)*3cqw)}
+.edge{height:46px;background:var(--lilac);border-bottom:10px solid #a58ee0;color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.it{flex:none;width:calc(var(--w)*var(--k)*1cqw);height:calc(var(--h)*var(--hh)*1cqw);padding:0;border:0;background:var(--bg);color:var(--fg);position:relative;border-radius:3px 3px 1px 1px;display:grid;place-items:center;transform-origin:100% 100%;transform:rotate(calc(var(--lean,0)*1deg));box-shadow:inset calc(var(--k)*-.28cqw) 0 0 #170a3338;animation:drop .5s cubic-bezier(.3,1.25,.5,1) backwards;animation-delay:calc(var(--i)*28ms);transition:translate .28s cubic-bezier(.3,1.4,.5,1),rotate .28s}
+@keyframes drop{from{translate:0 -130%}}
+.it:hover{translate:0 -4%}
+.it[aria-pressed=true]{translate:0 -14%;rotate:-3deg;z-index:2}
+.it span{writing-mode:vertical-rl;font-family:var(--show);font-weight:var(--wt,800);font-stretch:var(--wd);font-size:calc(var(--fs)*var(--fit,1)*var(--k)*1cqw);line-height:1;white-space:nowrap;letter-spacing:0}
+.it::before,.it::after{content:"";position:absolute;left:0;right:0;height:calc(var(--hh)*.5cqw);background:currentColor;opacity:.85}
+.it::before{top:calc(var(--hh)*.8cqw)}.it::after{bottom:calc(var(--hh)*.8cqw)}
+.it.flat::before,.it.flat::after,.it.sea::before,.it.sea::after{display:none}
+.it.cs{border-radius:2px;border-top:calc(var(--hh)*1.5cqw) solid var(--cap)}
+.it.cs span{background:var(--bg);padding:.5em .12em}
+.boxset{display:flex;background:var(--gold);padding:calc(var(--k)*.4cqw) calc(var(--k)*.4cqw) 0;border-radius:3px 3px 0 0;transform-origin:100% 100%;transform:rotate(calc(var(--lean,0)*1deg))}
+.it.sea{transform:none;background-size:500% 100%;background-position:calc(var(--n)*25%) 0;border-radius:0;align-items:end;animation:none}
+.it.sea span{writing-mode:horizontal-tb;color:var(--white);padding-bottom:calc(var(--hh)*1cqw)}
+.prop{flex:none;width:calc(var(--w)*var(--k)*1cqw);display:block;margin-inline:calc(var(--k)*.7cqw)}
+@media(min-width:900px){
+  .hero{border-bottom:10px solid #a58ee0}.edge{border:0;height:40px}
+  .grp:first-child .edge{box-shadow:0 0 0 100vmax var(--lilac);clip-path:inset(0 0 0 -100vmax)}
+  .grp:last-child .edge{box-shadow:0 0 0 100vmax var(--lilac);clip-path:inset(0 -100vmax 0 0)}
+}
 @media(max-width:899px){
-  .table{border-width:10px;height:auto;min-height:0;max-height:none;padding:34px 18px 0}
-  .say{position:relative;left:0;top:0;transform:none;width:auto;gap:16px}
-  .table::after{content:"";display:block;height:500px}
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .plate{min-height:166px}
+  .boards{display:grid;gap:22px}
+  .shelf{padding-inline:0}
+  .things{height:auto;padding-top:calc(var(--hh)*3.4cqw);gap:.4cqw}
+  .grp{--k:2.1;--hh:2.05}
+  .grp:nth-child(2){--k:3.1;--hh:2.2}.grp:nth-child(3){--k:2.85;--hh:2.2}
 }
 </style>
-<section class="table" id="top" aria-label="Introduction">
-  <canvas aria-hidden="true"></canvas>
-  <div class="say">
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="wrap intro">
     <h1>Nabeel Anwar</h1>
-    <p>Maths teacher and software developer. Break the rack of things I work with, then try the apps I've built further down.</p>
-    <div class="row"><a class="btn light" href="#projects">Try the apps</a><a class="btn line" href="#contact">Get in touch</a></div>
-    <div class="score off"><span aria-live="polite"></span><button class="btn light" type="button">Rack again</button></div>
+    <div class="say">
+      <p>Maths teacher and software developer. Outside work it's games, books, films and TV, so I've put everything here on a shelf.</p>
+      <div class="row"><a class="btn gold" href="#projects">See what I've made</a><a class="btn line" href="#contact">Get in touch</a></div>
+    </div>
+    <div class="plate" id="plate" aria-live="polite"><b>Pull something off the shelf</b><p>The books are what I know, the box set is where I've been, and the cases are things I've made.</p></div>
   </div>
-  <button class="cue" aria-label="Cue ball. Press Enter to shoot at the nearest ball, or drag back and let go."></button>
-  <div class="tip">Pull the white ball back, let go</div>
+  <div class="shelf" id="shelf"><div class="boards">
+    <div class="grp"><div class="things" id="gBooks"></div><div class="edge">Books: what I know</div></div>
+    <div class="grp"><div class="things" id="gSet"></div><div class="edge">Box set: where I've been</div></div>
+    <div class="grp"><div class="things" id="gCases"></div><div class="edge">Cases: what I've made</div></div>
+  </div></div>
 </section>
 
 <style>
-.about{padding-block:clamp(72px,10vw,140px)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
-.about img{width:100%;max-width:400px;height:auto;aspect-ratio:1;border-radius:50%;display:block;object-fit:cover}
+.about{background:var(--lilac);padding-block:clamp(72px,10vw,140px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,110px);align-items:center}
+.me{display:grid;grid-template-columns:54px minmax(0,1fr);max-width:454px;rotate:-3deg;box-shadow:14px 14px 0 #170a3333;border-radius:4px;overflow:hidden}
+.me b{background:var(--tomato);writing-mode:vertical-rl;font:800 32px/54px var(--show);font-stretch:100%;text-align:center;white-space:nowrap}
+.me img{width:100%;height:auto;aspect-ratio:1;display:block;object-fit:cover}
 .about .text{display:grid;gap:20px}
-.kinds{margin:12px 0 4px;display:grid;gap:14px 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.kinds dt{font-weight:700;display:flex;align-items:center;gap:10px}
-.kinds dt i{width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
-.kinds dd{margin:0 0 0 28px}
-@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about img{max-width:260px}.kinds{grid-template-columns:minmax(0,1fr)}}
+.kinds{margin:10px 0 4px;display:grid;gap:14px 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kinds dt{font-weight:800;display:flex;align-items:center;gap:10px}
+.kinds dt i{width:12px;height:24px;background:var(--c);flex:none;border-radius:2px;box-shadow:inset -3px 0 0 #170a3338}
+.kinds dd{margin:0 0 0 22px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.me{max-width:300px;grid-template-columns:42px minmax(0,1fr)}.me b{font-size:21px;line-height:42px}.kinds{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="about" id="about">
   <div class="wrap">
-    <img src="img/nabeel.webp" width="400" height="400" alt="Nabeel Anwar in a white shirt and patterned tie">
+    <div class="me"><b aria-hidden="true">Nabeel Anwar</b><img src="img/nabeel.webp" width="400" height="400" alt="Nabeel Anwar in a white shirt and patterned tie"></div>
     <div class="text">
       <h2>Maths first, then code</h2>
       <p>I studied mathematics at the University of Leicester, and it was during my degree that I found my passion for coding. After graduating I joined the Northcoders bootcamp to learn JavaScript and how software teams really work: pair programming, daily stand-ups and code review.</p>
       <p>Since then I've built websites at AT Telecom and fine-tuned large language models at BIKAL. After a PGCE at the University of Leeds I moved to Dubai, where I now teach maths. I like problems I can research, break down and solve, whether that's in a language I know or one I'm still picking up.</p>
+      <p>When I'm not teaching or building something, I'm gaming, reading, or watching a film or a series.</p>
       <dl class="kinds">
-        <div><dt><i style="--c:var(--red)"></i>Front end</dt><dd>JavaScript, HTML, React, React Native</dd></div>
-        <div><dt><i style="--c:var(--sand)"></i>Back end</dt><dd>Node.js, Express, PostgreSQL, REST APIs</dd></div>
-        <div><dt><i style="--c:var(--ink)"></i>Python and tooling</dt><dd>Python, Docker, Linux, Slurm, Git</dd></div>
-        <div><dt><i style="--c:var(--yellow)"></i>Testing</dt><dd>Cypress, Jest</dd></div>
+        <div><dt><i style="--c:var(--tomato)"></i>Front end</dt><dd>JavaScript, HTML, React, React Native</dd></div>
+        <div><dt><i style="--c:#35a9d6"></i>Back end</dt><dd>Node.js, Express, PostgreSQL, REST APIs</dd></div>
+        <div><dt><i style="--c:var(--gold)"></i>Python and tooling</dt><dd>Python, Docker, Linux, Slurm, Git</dd></div>
+        <div><dt><i style="--c:var(--white)"></i>Testing</dt><dd>Cypress, Jest</dd></div>
       </dl>
       <div class="row"><a class="btn" id="cv" href="Nabeel-CV.pdf" target="_blank" rel="noopener">View my CV</a><a class="btn line" href="https://github.com/Nabeel-Anwar1" target="_blank" rel="noopener">GitHub</a><a class="btn line" href="https://www.linkedin.com/in/nabeel-anwar/" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
@@ -116,70 +152,80 @@ button{cursor:pointer}
 </section>
 
 <style>
-.exp{background:var(--sand);padding-block:clamp(72px,9vw,120px)}
-.exp h2{max-width:14em}
-.exp .lead{margin-top:16px;max-width:36em}
-.path{position:relative;margin-top:40px;display:grid;grid-auto-rows:1fr;list-style:none;padding:0}
-.path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.stop{display:grid;grid-template-columns:minmax(0,1fr) 34% minmax(0,1fr);align-items:center;padding-block:36px;min-height:300px}
-.stop .job{display:grid;gap:8px;padding-inline:0 36px}
-.stop .when{font:600 clamp(24px,3.2vw,42px)/1.1 Unbounded,sans-serif;letter-spacing:-.03em;grid-column:3;padding-left:36px}
-.stop:nth-of-type(even) .job{grid-column:3;padding-inline:36px 0}
-.stop:nth-of-type(even) .when{grid-column:1;grid-row:1;padding:0 36px 0 0;text-align:right}
-.stop .role{font-weight:700}
-.cush{fill:var(--blue);transition:fill .3s}.cush.hit{fill:var(--red)}
-@media(max-width:760px){
-  .stop,.stop:nth-of-type(even){grid-template-columns:64px minmax(0,1fr);padding-block:22px;align-content:center;min-height:0;gap:6px 22px}
-  .stop .when,.stop:nth-of-type(even) .when{grid-column:2;grid-row:1;padding:0;text-align:left;font-size:21px}
-  .stop .job,.stop:nth-of-type(even) .job{grid-column:2;grid-row:2;padding:0}
+.show{background:var(--ink);color:var(--white);padding-block:clamp(72px,9vw,120px) 40px}
+.show .lead{margin-top:16px;max-width:34em;font-size:20px}
+.watch{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,90px);margin-top:20px}
+.tvbox{position:sticky;top:calc(50vh - 250px);align-self:start}
+.tv{background:var(--tomato);border-radius:34px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:18px;position:relative;margin-top:74px}
+.tv::before,.tv::after{content:"";position:absolute;bottom:calc(100% - 4px);left:44%;width:7px;height:84px;background:var(--lilac);border-radius:9px;transform-origin:50% 100%;rotate:-32deg}
+.tv::after{rotate:26deg;height:66px;left:46%}
+.screen{aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#000;position:relative;border:8px solid var(--ink)}
+.screen svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.screen svg.on{opacity:1}
+.screen.zap::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#fff 0 3px,#170a33 3px 7px,#dccfff 7px 9px,#170a33 9px 14px);animation:zap .22s steps(4)}
+@keyframes zap{from{background-position:0 0}to{background-position:0 57px}}
+.dials{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:6px}
+.dials i{width:52px;height:52px;border-radius:50%;background:var(--ink);position:relative;rotate:calc(var(--ch)*62deg);transition:rotate .3s}
+.dials i::after{content:"";position:absolute;left:23px;top:5px;width:6px;height:20px;border-radius:4px;background:var(--gold)}
+.dials b{font:800 34px/1 var(--show)}
+.dials u{flex:1;width:46px;background:repeating-linear-gradient(0deg,var(--ink) 0 4px,transparent 4px 12px);border-radius:4px}
+.legs{display:flex;justify-content:space-between;padding-inline:12%}.legs i{width:12px;height:44px;background:var(--lilac);border-radius:0 0 6px 6px;rotate:10deg}.legs i+i{rotate:-10deg}
+.eps{list-style:none;margin:0;padding:0}
+.eps li{min-height:78vh;display:grid;align-content:center;gap:10px;opacity:.5;transition:opacity .3s}
+.eps li.on{opacity:1}
+.eps .role{font-weight:700;color:var(--gold)}
+@media(max-width:860px){
+  .watch{display:block}
+  .tvbox{top:60px;z-index:3;background:var(--ink);padding:10px 0 14px;margin-inline:-20px;padding-inline:20px}
+  .tv{margin:0 auto;width:min(100%,400px);padding:12px;border-radius:22px;gap:10px;grid-template-columns:minmax(0,1fr) 44px}
+  .tv::before,.tv::after,.legs{display:none}.screen{border-width:5px;border-radius:14px}
+  .dials i{width:38px;height:38px}.dials i::after{left:16px;top:4px;height:14px}.dials i+i{display:none}.dials b{font-size:26px}.dials u{width:34px}
+  .eps li{min-height:46vh}
 }
+@media(prefers-reduced-motion:reduce){.eps li{opacity:1}}
 </style>
-<section class="exp" id="experience">
+<section class="show" id="experience">
   <div class="wrap">
-    <h2>From a maths degree to AI, and into the classroom</h2>
-    <p class="lead">Keep scrolling and follow the ball. It leaves each cushion at the angle it arrived.</p>
-    <ol class="path" id="path">
-      <li class="stop"><div class="when">2019 to 2022</div><div class="job"><h3>University of Leicester</h3><p class="role">BSc Mathematics</p><p>Learned to break complex ideas down and explain them, including teaching in a high school as part of the Communicating Mathematics module. Earned the Leicester Award Gold.</p></div></li>
-      <li class="stop"><div class="when">Aug to Dec 2022</div><div class="job"><h3>Northcoders</h3><p class="role">Trainee software engineer</p><p>A 13-week full-stack JavaScript bootcamp: PostgreSQL, APIs, test-driven development, Git and Agile, finishing with a team-built mobile app.</p></div></li>
-      <li class="stop"><div class="when">May 2023 to Apr 2024</div><div class="job"><h3>AT Telecom Ltd</h3><p class="role">Junior web developer</p><p>Built and deployed a responsive web app with React, Node.js and Express, and wrote its automated Cypress test suite.</p></div></li>
-      <li class="stop"><div class="when">May to Sept 2024</div><div class="job"><h3>BIKAL</h3><p class="role">AI engineer</p><p>Fine-tuned large language models for internal chatbots, built retrieval-augmented generation pipelines and prepared the question-and-answer datasets used for training.</p></div></li>
-      <li class="stop"><div class="when">Now</div><div class="job"><h3>Dubai</h3><p class="role">Teaching maths</p><p>Earned my PGCE at the University of Leeds, then moved to the UAE to start my career in the classroom, helping students break complex ideas down for themselves.</p></div></li>
-      <svg aria-hidden="true"></svg>
-    </ol>
+    <h2>The series so far</h2>
+    <p class="lead">Five seasons, from a maths degree to a classroom in Dubai.</p>
+    <div class="watch">
+      <div class="tvbox" aria-hidden="true"><div class="tv" id="tv"><div class="screen"></div><div class="dials"><b>1</b><i></i><i></i><u></u></div></div><div class="legs"><i></i><i></i></div></div>
+      <ol class="eps" id="eps">
+        <li id="s1"><h3>Season 1: Leicester</h3><p class="role">BSc Mathematics, 2019 to 2022</p><p>Learned to break complex ideas down and explain them, including teaching in a high school as part of the Communicating Mathematics module. Earned the Leicester Award Gold.</p></li>
+        <li id="s2"><h3>Season 2: Northcoders</h3><p class="role">Trainee software engineer, August to December 2022</p><p>A 13-week full-stack JavaScript bootcamp: PostgreSQL, APIs, test-driven development, Git and Agile, finishing with a team-built mobile app.</p></li>
+        <li id="s3"><h3>Season 3: AT Telecom</h3><p class="role">Junior web developer, May 2023 to April 2024</p><p>Built and deployed a responsive web app with React, Node.js and Express, and wrote its automated Cypress test suite.</p></li>
+        <li id="s4"><h3>Season 4: BIKAL</h3><p class="role">AI engineer, May to September 2024</p><p>Fine-tuned large language models for internal chatbots, built retrieval-augmented generation pipelines and prepared the question-and-answer datasets used for training.</p></li>
+        <li id="s5"><h3>Season 5: Dubai</h3><p class="role">Teaching maths, now showing</p><p>Earned my PGCE at the University of Leeds, then moved to the UAE to start my career in the classroom, helping students break complex ideas down for themselves.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <style>
-.proj{padding-block:clamp(72px,9vw,128px);background:var(--bg);color:var(--fg)}
-.under{background:var(--u)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
-.grid.flip .text{order:2}
+.head{background:var(--wall);color:var(--white);padding-block:clamp(72px,9vw,120px) clamp(48px,6vw,80px)}
+.head p{margin-top:16px;max-width:36em;font-size:20px}
+.proj{padding-block:clamp(72px,9vw,120px);background:var(--bg);color:var(--fg);overflow:clip}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
 .proj .text{display:grid;gap:18px}
-.proj .text p{max-width:36em}
-.proj .made{font-weight:600}
-.head{padding-top:clamp(72px,9vw,128px)}
-.head p{margin-top:16px;max-width:36em}
-.phone{width:min(330px,100%);height:620px;margin-inline:auto;background:var(--white);color:var(--ink);border:10px solid var(--ink);border-radius:44px;overflow:hidden;position:relative;display:flex;flex-direction:column}
-.proj.dark .phone{border-color:var(--white)}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.grid.flip .text{order:0}}
-
-/* Snooker Scorer */
-.ss button{border:0}
-.ss .side{flex:10;display:grid;place-content:center;position:relative;width:100%;font:500 116px/1 "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums}
-.ss .side small{position:absolute;right:18px;bottom:12px;font-size:16px}
-.ss .side span{position:absolute;left:18px;top:16px;font-size:16px;font-weight:600}
-.ss .a{background:#6f8df0}.ss .b{background:var(--sand)}
-.ss .diff{flex:2;display:grid;place-content:center;font-size:20px;font-weight:600}
-.ss .reset{min-height:46px;background:none;font-weight:600}
-.pad{position:absolute;inset:0;background:var(--white);padding:22px 18px;display:grid;gap:9px;align-content:center;justify-items:center;transform:translateY(101%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
-.pad.open{transform:none;visibility:visible}
-.pad output{width:100%;height:64px;border:2px solid var(--ink);border-radius:12px;display:grid;place-content:center;font-size:36px;font-weight:600}
-.keys{display:grid;grid-template-columns:repeat(3,68px);gap:9px 14px}
-.keys button{height:68px;border-radius:50%;background:var(--sky);font-size:24px;font-weight:600}
-.keys button:last-child{grid-column:2}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}
-.acts button{min-height:46px;border-radius:99px;font-weight:600;background:var(--sky)}
-.acts [data-a=add]{background:var(--ink);color:var(--white)}
+.proj .text p{max-width:35em}
+.proj .made{font-weight:800}
+.proj.right .text{order:-1}
+/* A case that opens as you scroll. --p runs from 0 (shut) to 1 (open). */
+.case{--p:1;--dir:-1;position:relative;width:min(380px,100%);height:640px;margin-inline:auto;perspective:1700px}
+.case::before{content:"";position:absolute;inset:0;translate:16px 16px;background:#170a3340;border-radius:8px}
+.phone{width:100%;height:100%;background:var(--white);color:var(--ink);border:12px solid var(--ink);border-radius:8px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.cover{position:absolute;inset:0;z-index:2;transform-origin:0 50%;transform:rotateY(calc(var(--p)*var(--dir)*172deg));transform-style:preserve-3d;border:0;padding:0;background:none;display:block;width:100%;text-align:left}
+.right .case{--dir:1}.right .cover{transform-origin:100% 50%}
+.cover>*{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.cover .in{transform:rotateY(180deg);background:var(--lining);border:12px solid var(--ink)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .out::after{content:"";position:absolute;top:0;bottom:0;left:0;width:26px;background:#170a3330}
+.right .cover .out::after{left:auto;right:0}
+.cover strong{position:absolute;font-family:var(--show);font-weight:900;line-height:.86;letter-spacing:-.02em;z-index:1}
+.case.open .cover{pointer-events:none}
+.pages::after{content:"";position:absolute;right:-9px;top:8px;bottom:8px;width:9px;background:repeating-linear-gradient(90deg,#fff 0 2px,#cbbdf0 2px 3px)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.proj .text{order:-1}.case{width:min(340px,100%);height:620px}}
+@media(prefers-reduced-motion:reduce){.cover{display:none}}
 details{border-top:2px solid currentColor;padding-top:14px}
 summary{font-weight:700;cursor:pointer;min-height:36px}
 details p{margin-top:10px}
@@ -187,45 +233,6 @@ details p{margin-top:10px}
 .shots figure{margin:0;font-size:14px;line-height:1.35}
 .shots img{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:10px;display:block;margin-bottom:8px;background:var(--sky)}
 @media(max-width:520px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<div class="wrap head" id="projects">
-  <h2>Four projects, all working here</h2>
-  <p>I've rebuilt a small version of each app inside this page, so there's nothing to install. Tap, type and play.</p>
-</div>
-
-<section class="proj" id="snookerscorer" style="--bg:var(--white);--fg:var(--ink)">
-  <div class="wrap grid">
-    <div class="text">
-      <h3>Snooker Scorer</h3>
-      <p>A friend was scoring his snooker games with pen, paper and mental arithmetic. I couldn't find a simple app for it on the Play Store, so I made one from his Figma design.</p>
-      <p>Tap a player's half to add or remove points. The number in the middle is the gap between you, and starting a new frame gives the last one to whoever was ahead. The full version also keeps track of breaks, fouls and matches.</p>
-      <p class="made">First version in React Native and Expo, now a website</p>
-      <div class="row"><a class="btn" href="https://nabeel-snooker-scorer.netlify.app/" target="_blank" rel="noopener">Open the full scorer</a><a class="btn line" href="https://github.com/Nabeel-Anwar1/SnookerScorer" target="_blank" rel="noopener">Code on GitHub</a></div>
-      <details><summary>How I made it</summary>
-        <p>The two scores are Pressables rather than Buttons, because I wanted full control of how they looked. Tapping one opens a modal, something I'd learned on a group project, holding a calculator I built from scratch: each number key updates the display with useState, and add, remove and new game each have their own function.</p>
-        <div class="shots">
-          <figure><img src="img/figma-1.webp" alt="Figma design of the score screen" loading="lazy">The design I was given</figure>
-          <figure><img src="img/figma-2.webp" alt="Figma design of the calculator popup" loading="lazy">Its calculator popup</figure>
-          <figure><img src="img/app-1.webp" alt="Score screen running on an Android emulator" loading="lazy">The app I built</figure>
-          <figure><img src="img/app-2.webp" alt="Calculator running on an Android emulator" loading="lazy">Entering a score</figure>
-        </div>
-      </details>
-    </div>
-    <div class="phone ss" id="ss" aria-label="Snooker Scorer, working demo" role="group">
-      <button class="side a" data-p="0" type="button"></button>
-      <div class="diff" aria-live="polite"></div>
-      <button class="side b" data-p="1" type="button"></button>
-      <button class="reset" type="button">Reset match</button>
-      <div class="pad" role="dialog" aria-label="Enter points">
-        <b></b><output>0</output>
-        <div class="keys"></div>
-        <div class="acts"><button type="button" data-a="add">Add</button><button type="button" data-a="sub">Remove</button><button type="button" data-a="new">New frame</button><button type="button" data-a="x">Close</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
 .match{padding:20px 14px;gap:14px}
 .match .top{display:flex;justify-content:space-between;align-items:center;font-weight:600}
 .cards{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -234,27 +241,6 @@ details p{margin-top:10px}
 .cards .done{background:var(--ink);color:var(--white)}
 .cards .no{background:var(--red);color:var(--white)}
 .match .btn{width:100%}
-</style>
-<div class="under" style="--u:var(--white)">
-<section class="proj dark ball" id="learncutchi" style="--bg:var(--red);--fg:var(--white)">
-  <div class="wrap grid flip">
-    <div class="text">
-      <h3>LearnCutchi</h3>
-      <p>Generations ago my family moved from India to different parts of East Africa. Out of that came Cutchi, a mix of Kutch and Swahili that we still speak today.</p>
-      <p>My brother and I are building an app to help people learn it. This is its word game: tap an English word, then the Cutchi word that means the same.</p>
-      <p class="made">First version in React Native and Expo, now growing as a website</p>
-      <div class="row"><a class="btn light" href="https://learn-cutchi.netlify.app/learn/" target="_blank" rel="noopener">Open Learn Cutchi</a><a class="btn line" href="https://github.com/Nabeel-Fayaz/LearnCutchi" target="_blank" rel="noopener">Code on GitHub</a></div>
-    </div>
-    <div class="phone match" id="match" role="group" aria-label="Cutchi matching game">
-      <div class="top"><span aria-live="polite"></span><span></span></div>
-      <div class="cards"></div>
-      <button class="btn" type="button">Shuffle and restart</button>
-    </div>
-  </div>
-</section>
-</div>
-
-<style>
 .wn .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--ink)}
 .wn .tabs button{border:0;background:none;min-height:54px;font-weight:600}
 .wn .tabs [aria-pressed=true]{background:var(--ink);color:var(--white)}
@@ -269,27 +255,6 @@ details p{margin-top:10px}
 .wn input,.wn select{min-height:46px;border:2px solid var(--ink);border-radius:12px;padding:0 10px;background:var(--white);font-size:16px;width:100%}
 .wn form input{grid-column:1/-1}
 .wn form .btn{min-height:46px}
-</style>
-<div class="under" style="--u:var(--red)">
-<section class="proj ball" id="whynot" style="--bg:var(--yellow);--fg:var(--ink)">
-  <div class="wrap grid">
-    <div class="text">
-      <h3>Why Not?</h3>
-      <p>An app for the things you want to do before you kick the bucket. We wanted more of a "why not?" attitude: be more spontaneous and push past your comfort zone.</p>
-      <p>Add a goal to your list. When you complete it, it turns into a story with a rating. In the full app other people can read those stories, message you and find events nearby.</p>
-      <p class="made">React Native and Firebase, built as a team at Northcoders</p>
-      <div class="row"><a class="btn" href="https://github.com/WhyNotNorthcoders/WhyNot" target="_blank" rel="noopener">Code on GitHub</a></div>
-    </div>
-    <div class="phone wn" id="wn" role="group" aria-label="Bucket list demo">
-      <div class="tabs"><button type="button" data-t="list" aria-pressed="true">Bucket list</button><button type="button" data-t="story" aria-pressed="false">Stories</button></div>
-      <ul aria-live="polite"></ul>
-      <form><input id="wnTitle" aria-label="New goal" placeholder="Something you want to do" maxlength="60" required><select id="wnCat" aria-label="Category"><option>Travel</option><option>Adventure</option><option>Learning</option><option>Food</option></select><button class="btn">Add goal</button></form>
-    </div>
-  </div>
-</section>
-</div>
-
-<style>
 .bd{background:var(--white);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,36px);margin-top:44px}
 .bd .bar{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:12px}
 .bd label{display:grid;gap:4px;font-weight:600;font-size:15px}
@@ -300,54 +265,109 @@ details p{margin-top:10px}
 .bd li button{border:0;border-radius:99px;min-height:44px;min-width:104px;background:var(--sky);font-weight:600;font-variant-numeric:tabular-nums}
 .bd li button[aria-pressed=true]{background:var(--blue);color:var(--white)}
 .bd .note{font-size:15px;margin-top:16px}
-@media(max-width:640px){.bd li{grid-template-columns:minmax(0,1fr) auto}.bd li .cat{grid-row:2}.bd li button{grid-column:2;grid-row:1/3}}
+.bd{border-radius:0;padding:16px 16px 20px;margin:0;flex:1;overflow-y:auto}
+.bd .bar{gap:10px}.bd .bar label{flex:1 1 120px}.bd select{width:100%}
+.bd li{grid-template-columns:minmax(0,1fr) auto;font-size:16px}.bd li b{font-size:17px}.bd li .cat{grid-row:2}.bd li button{grid-column:2;grid-row:1/3;min-width:84px;border-radius:8px}
+.wn .do button,.match .btn{border-radius:8px}
+.phone iframe{border:0;width:100%;height:100%;display:block;background:#0d1433}
 </style>
-<div class="under" style="--u:var(--yellow)">
-<section class="proj dark ball" id="boardtodeath" style="--bg:var(--ink);--fg:var(--white)">
-  <div class="wrap">
-    <div class="grid" style="align-items:end">
-      <div class="text">
-        <h3>Board To Death</h3>
-        <p>A review site for board games. I built both halves: a tested Express and PostgreSQL API, and the React site that reads from it. Filter by category, sort the list and vote for the reviews you like.</p>
-      </div>
-      <div class="text">
-        <p class="made">React, Express, PostgreSQL and Jest</p>
-        <div class="row"><a class="btn light" href="https://github.com/Nabeel-Anwar1/NC-GAMES" target="_blank" rel="noopener">Front end code</a><a class="btn line" href="https://github.com/Nabeel-Anwar1/nc_games_host" target="_blank" rel="noopener">API code</a></div>
-      </div>
-    </div>
-    <div class="bd" id="bd">
-      <div class="bar">
-        <label>Category<select id="bdCat"></select></label>
-        <label>Sort by<select id="bdSort"><option value="votes">Most votes</option><option value="title">Title</option><option value="designer">Designer</option></select></label>
-      </div>
-      <ul></ul>
-      <p class="note">Showing reviews from the project's sample database. Votes here stay on your screen.</p>
+<div class="head" id="projects"><div class="wrap"><h2>Take one off the shelf</h2><p>Four things I've made. Each one opens as you scroll, and there's a working version inside, so there's nothing to install.</p></div></div>
+
+<section class="proj" id="learncutchi" style="--bg:var(--tomato);--fg:var(--ink)">
+  <div class="wrap grid">
+    <div class="case pages" style="--lining:#1d0f1c"><button class="cover" tabindex="-1" aria-hidden="true"><span class="out" id="cvCutchi" style="background:#b5152f"><strong style="left:44px;right:20px;top:40px;color:#fff;font-size:66px;font-stretch:70%;background:#1d0f1c;padding:18px 16px 14px">Learn Cutchi</strong></span><span class="in"></span></button>
+      <div class="phone match" id="match" role="group" aria-label="Cutchi matching game">
+        <div class="top"><span aria-live="polite"></span><span></span></div><div class="cards"></div><button class="btn" type="button">Shuffle and restart</button>
+      </div></div>
+    <div class="text">
+      <h3>LearnCutchi</h3>
+      <p>Generations ago my family moved from India to different parts of East Africa. Out of that came Cutchi, a mix of Kutch and Swahili that we still speak today.</p>
+      <p>My brother and I are building an app to help people learn it. This is its word game: tap an English word, then the Cutchi word that means the same.</p>
+      <p class="made">First version in React Native and Expo, now growing as a website</p>
+      <div class="row"><a class="btn" href="https://learn-cutchi.netlify.app/learn/" target="_blank" rel="noopener">Open Learn Cutchi</a><a class="btn line" href="https://github.com/Nabeel-Fayaz/LearnCutchi" target="_blank" rel="noopener">Code on GitHub</a></div>
     </div>
   </div>
 </section>
-</div>
+
+<section class="proj right" id="whynot" style="--bg:var(--gold);--fg:var(--ink)">
+  <div class="wrap grid">
+    <div class="case" style="--lining:#4b2bd1"><button class="cover" tabindex="-1" aria-hidden="true"><span class="out"><svg viewBox="0 0 380 640" preserveAspectRatio="xMidYMid slice"><path fill="#7fd3f2" d="M0 0h380v640H0z"/><circle cx="250" cy="330" r="120" fill="#ff5a3c"/><path fill="#dccfff" d="M0 430l70-60 60 50 90-90 160 130v180H0z"/><path fill="#4b2bd1" d="M0 640V500q190-50 380 0v140z"/><path fill="#170a33" d="M0 300h150l-14 40 10 60-26 70 14 60-30 110H0z"/><g fill="none" stroke="#170a33" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M228 262l-14 44 30 22-6 34M214 306l-30 20-24-14M224 276l32-26M224 276l-34-16"/></g><circle cx="234" cy="238" r="15" fill="#170a33"/></svg><strong style="left:26px;top:34px;color:#170a33;font-size:112px;font-stretch:62%">Why Not?</strong></span><span class="in"></span></button>
+      <div class="phone wn" id="wn" role="group" aria-label="Bucket list demo">
+        <div class="tabs"><button type="button" data-t="list" aria-pressed="true">Bucket list</button><button type="button" data-t="story" aria-pressed="false">Stories</button></div>
+        <ul aria-live="polite"></ul>
+        <form><input id="wnTitle" aria-label="New goal" placeholder="Something you want to do" maxlength="60" required><select id="wnCat" aria-label="Category"><option>Travel</option><option>Adventure</option><option>Learning</option><option>Food</option></select><button class="btn">Add goal</button></form>
+      </div></div>
+    <div class="text">
+      <h3>Why Not?</h3>
+      <p>An app for the things you want to do before you kick the bucket. We wanted more of a "why not?" attitude: be more spontaneous and push past your comfort zone.</p>
+      <p>Add a goal to your list. When you complete it, it turns into a story with a rating. In the full app other people can read those stories, message you and find events nearby.</p>
+      <p class="made">React Native and Firebase, built as a team at Northcoders</p>
+      <div class="row"><a class="btn" href="https://github.com/WhyNotNorthcoders/WhyNot" target="_blank" rel="noopener">Code on GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="boardtodeath" style="--bg:var(--aqua);--fg:var(--ink)">
+  <div class="wrap grid">
+    <div class="case" style="--lining:#ff5a3c"><button class="cover" tabindex="-1" aria-hidden="true"><span class="out"><svg viewBox="0 0 380 640" preserveAspectRatio="xMidYMid slice"><path fill="#4b2bd1" d="M0 0h380v640H0z"/><g fill="#dccfff"><path d="M0 560h48v80H0zM96 560h48v80H96zM192 560h48v80h-48zM288 560h48v80h-48zM48 480h48v80H48zM144 480h48v80h-48zM240 480h48v80h-48zM336 480h44v80h-44z"/></g><g transform="rotate(-14 120 400)"><rect x="50" y="330" width="136" height="136" rx="22" fill="#ff5a3c"/><g fill="#fff"><circle cx="84" cy="364" r="12"/><circle cx="152" cy="364" r="12"/><circle cx="118" cy="398" r="12"/><circle cx="84" cy="432" r="12"/><circle cx="152" cy="432" r="12"/></g></g><g fill="#ffc233"><circle cx="282" cy="296" r="40"/><path d="M282 320c34 0 26 60 54 124 8 20 0 34-22 34h-64c-22 0-30-14-22-34 28-64 20-124 54-124z"/></g></svg><strong style="left:30px;top:36px;color:#fff;font-size:74px;font-stretch:88%">Board To Death</strong></span><span class="in"></span></button>
+      <div class="phone"><div class="bd" id="bd">
+        <div class="bar"><label>Category<select id="bdCat"></select></label><label>Sort by<select id="bdSort"><option value="votes">Most votes</option><option value="title">Title</option><option value="designer">Designer</option></select></label></div>
+        <ul></ul><p class="note">Reviews from the project's sample database. Votes stay on your screen.</p>
+      </div></div></div>
+    <div class="text">
+      <h3>Board To Death</h3>
+      <p>A review site for board games. I built both halves: a tested Express and PostgreSQL API, and the React site that reads from it.</p>
+      <p>Filter by category, sort the list and vote for the reviews you like.</p>
+      <p class="made">React, Express, PostgreSQL and Jest</p>
+      <div class="row"><a class="btn" href="https://github.com/Nabeel-Anwar1/NC-GAMES" target="_blank" rel="noopener">Front end code</a><a class="btn line" href="https://github.com/Nabeel-Anwar1/nc_games_host" target="_blank" rel="noopener">API code</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj right" id="snookerscorer" style="--bg:var(--lilac);--fg:var(--ink)">
+  <div class="wrap grid">
+    <div class="case" style="--lining:#ffc233"><button class="cover" tabindex="-1" aria-hidden="true"><span class="out"><svg viewBox="0 0 380 640" preserveAspectRatio="xMidYMid slice"><path fill="#170a33" d="M0 0h380v640H0z"/><circle cx="80" cy="560" r="170" fill="#c91d32"/><circle cx="330" cy="420" r="120" fill="#ffc233"/><circle cx="350" cy="640" r="96" fill="#fff"/><g fill="#fff" opacity=".75"><ellipse cx="22" cy="468" rx="30" ry="15" transform="rotate(-34 22 468)"/><ellipse cx="288" cy="352" rx="22" ry="11" transform="rotate(-34 288 352)"/></g></svg><strong style="left:28px;top:36px;color:#fff;font-size:70px;font-stretch:78%">Snooker Scorer</strong></span><span class="in"></span></button>
+      <div class="phone"><iframe src="scorer/index.html" title="Snooker Scorer, working demo" loading="lazy"></iframe></div></div>
+    <div class="text">
+      <h3>Snooker Scorer</h3>
+      <p>My dad wanted an easier way to score his snooker than pen, paper and mental arithmetic. I couldn't find a simple app for it on the Play Store, so I made him one.</p>
+      <p>Tap each ball as it's potted. It adds up the break and the score, shows what's left on the table, and handles fouls and frames. This is the real thing, so have a go.</p>
+      <p class="made">First version in React Native and Expo, now a website</p>
+      <div class="row"><a class="btn" href="https://nabeel-snooker-scorer.netlify.app/" target="_blank" rel="noopener">Open it full screen</a><a class="btn line" href="https://github.com/Nabeel-Anwar1/SnookerScorer" target="_blank" rel="noopener">Code on GitHub</a></div>
+      <details><summary>How I made the first version</summary>
+        <p>The two scores are Pressables rather than Buttons, because I wanted full control of how they looked. Tapping one opens a modal, something I'd learned on a group project, holding a calculator I built from scratch: each number key updates the display with useState, and add, remove and new game each have their own function.</p>
+        <div class="shots">
+          <figure><img src="img/figma-1.webp" alt="Figma design of the score screen" loading="lazy">The design I worked from</figure>
+          <figure><img src="img/figma-2.webp" alt="Figma design of the calculator popup" loading="lazy">Its calculator popup</figure>
+          <figure><img src="img/app-1.webp" alt="Score screen running on an Android emulator" loading="lazy">The app I built</figure>
+          <figure><img src="img/app-2.webp" alt="Calculator running on an Android emulator" loading="lazy">Entering a score</figure>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
 
 <style>
-.contact{padding-block:clamp(80px,10vw,140px);background:var(--blue);color:var(--white);border:16px solid var(--sand);border-block:0}
+.contact{padding-block:clamp(80px,10vw,140px);background:var(--wall);color:var(--white)}
 .contact .grid{align-items:start}
 .contact .text{display:grid;gap:22px}
-.big{font:600 clamp(17px,2.1vw,26px)/1.3 Unbounded,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
-.contact form,.sent{background:var(--white);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,36px);display:grid;gap:16px}
-.contact label{display:grid;gap:6px;font-weight:600}
-.contact input,.contact textarea{border:2px solid var(--ink);border-radius:12px;padding:11px 14px;font-size:16px;width:100%;background:var(--white)}
+.big{font:800 clamp(19px,2.3vw,30px)/1.2 var(--show);overflow-wrap:anywhere}
+.contact form,.sent{background:var(--lilac);color:var(--ink);border-radius:8px;padding:clamp(20px,3vw,36px);display:grid;gap:16px}
+.contact label{display:grid;gap:6px;font-weight:700}
+.contact input,.contact textarea{border:2px solid var(--ink);border-radius:6px;padding:11px 14px;font-size:17px;width:100%;background:var(--white)}
 .contact textarea{min-height:140px;resize:vertical}
 .sent[hidden],.contact form[hidden]{display:none}
-.sent pre{white-space:pre-wrap;font:inherit;background:var(--sky);border-radius:12px;padding:14px;margin:0;overflow-wrap:anywhere}
-.foot{background:var(--sand);padding:22px 20px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;font-weight:600}
-.foot a{display:flex;align-items:center;min-height:44px}
-@media(max-width:899px){.contact{border-width:10px;border-block:0}}
+.sent pre{white-space:pre-wrap;font:inherit;background:var(--white);border-radius:6px;padding:14px;margin:0;overflow-wrap:anywhere}
+.foot{background:var(--ink);color:var(--white);padding:36px 20px 40px;text-align:center;display:grid;gap:14px}
+.foot b{font:800 clamp(24px,3vw,36px)/1.1 var(--show)}
+.foot div{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:center}
+.foot a{display:flex;align-items:center;min-height:44px;font-weight:600}
 </style>
-<div class="under" style="--u:var(--ink)">
-<section class="contact ball" id="contact">
+<section class="contact" id="contact">
   <div class="wrap grid">
     <div class="text">
-      <h2>Your shot</h2>
-      <p>Got a role, a project or a question about something on this page? Send me a message, or reach me directly.</p>
+      <h2>Get in touch</h2>
+      <p>Got a role, a project or a question about something on this page? Send me a message, or reach me directly. Game, book and film recommendations welcome too.</p>
       <a class="big" href="mailto:nabeel.anwar01@gmail.com">nabeel.anwar01@gmail.com</a>
       <a class="big" href="tel:+447897897683">07897 897683</a>
       <div class="row"><button class="btn line" id="copy" type="button">Copy email address</button></div>
@@ -365,9 +385,8 @@ details p{margin-top:10px}
     </div>
   </div>
 </section>
-</div>
 </main>
-<footer class="foot"><span style="display:flex;align-items:center">Nabeel Anwar</span><a href="https://github.com/Nabeel-Anwar1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/nabeel-anwar/" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to the table</a></footer>
+<footer class="foot"><b>Thanks for watching, reading and playing</b><div><a href="https://github.com/Nabeel-Anwar1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/nabeel-anwar/" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to the shelf</a></div></footer>
 
 <script>
 {
@@ -375,174 +394,64 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const svgUrl=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const KANGA=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><path fill="#b5152f" d="M0 0h60v60H0z"/><path d="M0 0h15L0 15zM60 0v15L45 0zM0 60V45l15 15zM60 60H45l15-15z" fill="#1d0f1c"/><g fill="#ffb81f">${[0,90,180,270].map(r=>`<ellipse cx="30" cy="11" rx="4.5" ry="7" transform="rotate(${r} 30 30)"/>`).join('')}</g><circle cx="30" cy="30" r="11" fill="#1d0f1c"/><circle cx="30" cy="30" r="7.5" fill="#fff"/></svg>`;
+$('#cvCutchi').style.background=`${svgUrl(KANGA)} 0 0/95px`;
 
-/* ---------- The table: 15 skills, real collisions ---------- */
+/* ---------- The shelf ---------- */
 {
-const box=$('.table'),cv=$('canvas',box),g=cv.getContext('2d'),cue=$('.cue'),tip=$('.tip'),score=$('.score'),say=$('.say');
-const C={red:['#c91d32','#fff'],sand:['#f4a460','#0d1433'],ink:['#0d1433','#fff'],yellow:['#ffd23f','#0d1433']};
-const skills=[['React','red'],['Python','ink'],['Node.js','sand'],['Jest','yellow'],['Docker','ink'],['JavaScript','red'],['Express','sand'],['HTML','red'],['Git','ink'],['Cypress','yellow'],['Linux','ink'],['Postgres','sand'],['React Native','red'],['Slurm','ink'],['REST APIs','sand']];
-let W,H,R,balls=[],pockets=[],block,aim=null,run=false,shown=true,last=0,potted=0;
-function rack(){
-  W=box.clientWidth;H=box.clientHeight;
-  const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
-  const wide=innerWidth>=900;
-  R=wide?clamp(Math.min(W*.03,H*.055),28,42):clamp(W*.083,26,36);
-  block={x:say.offsetLeft-10,y:wide?say.offsetTop-say.offsetHeight*.54-10:say.offsetTop-10,w:say.offsetWidth+20,h:say.offsetHeight+20};
-  const s=R*2+.6,h=s*.866;balls=[];potted=0;
-  const cx=wide?W*.56:W/2, cy=wide?H*.5:block.y+block.h+R+34;
-  balls.push({x:cx,y:cy,vx:0,vy:0,cue:1,hx:cx,hy:cy});
-  let k=0;
-  for(let r=0;r<5;r++)for(let i=0;i<=r;i++){
-    const off=(i-r/2)*s,[t,c]=skills[k++];
-    balls.push(wide?{x:W*.68+r*h,y:H*.5+off,vx:0,vy:0,t,c}:{x:W/2+off,y:cy+R*3+42+r*h,vx:0,vy:0,t,c});
-  }
-  pockets=[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>({x,y,r:R*1.5,c:R*1.72}));
-  if(wide)pockets.push({x:W/2,y:0,r:R*1.2,c:R*1.12},{x:W/2,y:H,r:R*1.2,c:R*1.12});
-  score.classList.add('off');tip.hidden=false;place();draw();
-}
-function place(){
-  const b=balls[0],S=Math.max(R*2,56);
-  cue.style.cssText=`width:${S}px;height:${S}px;transform:translate(${b.x-S/2}px,${b.y-S/2}px)`;
-  const wide=innerWidth>=900;
-  tip.style.transform=wide?`translate(${b.x-60}px,${b.y+R+14}px)`:`translate(${Math.min(b.x+R+12,W-126)}px,${b.y-18}px)`;
-}
-function ball(b,z=1){
-  const r=R*z;
-  g.fillStyle='rgba(13,20,51,.35)';g.beginPath();g.ellipse(b.x+r*.14,b.y+r*.2,r,r,0,0,7);g.fill();
-  const [bg,fg]=b.cue?['#fff','#0d1433']:C[b.c];
-  g.fillStyle=bg;g.beginPath();g.arc(b.x,b.y,r,0,7);g.fill();
-  g.save();g.clip();
-  g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.rect(b.x-r,b.y-r,2*r,2*r);g.moveTo(b.x-r*.16+r*1.04,b.y-r*.18);g.arc(b.x-r*.16,b.y-r*.18,r*1.04,0,Math.PI*2);g.fill('evenodd');
-  g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(b.x-r*.38,b.y-r*.62,r*.22,r*.11,-.6,0,7);g.fill();g.restore();
-  if(b.t){
-    const w=b.t.split(' '),f=Math.max(10,R*(b.t.length>8&&w.length<2?.33:.36));
-    g.fillStyle=fg;g.font=`700 ${f}px "Instrument Sans",sans-serif`;g.textAlign='center';g.textBaseline='middle';
-    w.forEach((t,i)=>g.fillText(t,b.x,b.y+(i-(w.length-1)/2)*f*1.1+1));
-  }
-}
-function draw(){
-  g.clearRect(0,0,W,H);
-  for(const p of pockets){g.fillStyle='#0d1433';g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
-  const c=balls[0];
-  if(aim&&aim.p>4){
-    const ux=Math.cos(aim.a),uy=Math.sin(aim.a);
-    let far=Math.hypot(W,H),hit=null;
-    for(const b of balls)if(!b.cue&&!b.out){const dx=b.x-c.x,dy=b.y-c.y,t=dx*ux+dy*uy,q=dx*dx+dy*dy-t*t;if(t>0&&q<4*R*R){const e=t-Math.sqrt(4*R*R-q);if(e<far){far=e;hit=b}}}
-    if(!hit)for(const [v,u,m] of [[c.x,ux,W],[c.y,uy,H]])if(u)far=Math.min(far,((u>0?m-R:R)-v)/u);
-    g.strokeStyle='#fff';g.lineWidth=2.5;g.setLineDash([2,10]);g.lineCap='round';
-    g.beginPath();g.moveTo(c.x+ux*R,c.y+uy*R);g.lineTo(c.x+ux*far,c.y+uy*far);g.stroke();g.setLineDash([]);
-    g.beginPath();g.arc(c.x+ux*far,c.y+uy*far,R,0,7);g.stroke();
-    const o=R+8+aim.p*.5;g.lineWidth=9;g.strokeStyle='#f4a460';
-    g.beginPath();g.moveTo(c.x-ux*o,c.y-uy*o);g.lineTo(c.x-ux*(o+320),c.y-uy*(o+320));g.stroke();
-    g.strokeStyle='#fff';g.beginPath();g.moveTo(c.x-ux*o,c.y-uy*o);g.lineTo(c.x-ux*(o+10),c.y-uy*(o+10));g.stroke();
-  }
-  for(const b of balls)if(!b.out)ball(b);else if(b.z>0)ball(b,b.z);
-}
-function wallBox(b){
-  const n=block,px=clamp(b.x,n.x,n.x+n.w),py=clamp(b.y,n.y,n.y+n.h);let dx=b.x-px,dy=b.y-py,d=Math.hypot(dx,dy);
-  if(d>=R)return;
-  if(!d){const l=b.x-n.x,r=n.x+n.w-b.x,t=b.y-n.y,m=n.y+n.h-b.y,k=Math.min(l,r,t,m);if(k===r){dx=1;dy=0;b.x=n.x+n.w}else if(k===m){dx=0;dy=1;b.y=n.y+n.h}else if(k===l){dx=-1;dy=0;b.x=n.x}else{dx=0;dy=-1;b.y=n.y}d=1;b.x+=dx*R;b.y+=dy*R}
-  else{b.x=px+dx/d*R;b.y=py+dy/d*R}
-  dx/=d;dy/=d;const v=b.vx*dx+b.vy*dy;if(v<0){b.vx-=1.8*v*dx;b.vy-=1.8*v*dy}
-}
-function step(dt){
-  const f=Math.exp(-.85*dt),live=balls.filter(b=>!b.out);
-  for(const b of live){
-    b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=f;b.vy*=f;
-    const s=Math.hypot(b.vx,b.vy);if(s<7)b.vx=b.vy=0;else{const k=Math.max(0,1-26*dt/s);b.vx*=k;b.vy*=k}
-    if(pockets.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<p.c)){
-      if(b.cue){b.vx=b.vy=0;b.x=b.hx;b.y=b.hy;let n=0;while(live.some(o=>o!==b&&Math.hypot(o.x-b.x,o.y-b.y)<2*R)&&n++<60)b.y=R+Math.random()*(H-2*R)}
-      else{b.out=1;b.z=1;potted++}
-      continue;
-    }
-    if(b.x<R){b.x=R;b.vx=Math.abs(b.vx)*.86}if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx)*.86}
-    if(b.y<R){b.y=R;b.vy=Math.abs(b.vy)*.86}if(b.y>H-R){b.y=H-R;b.vy=-Math.abs(b.vy)*.86}
-    wallBox(b);
-  }
-  for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){
-    const a=live[i],b=live[j];if(a.out||b.out)continue;
-    let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;if(d>=2*R)continue;
-    dx/=d;dy/=d;const o=(2*R-d)/2;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o;
-    const v=(a.vx-b.vx)*dx+(a.vy-b.vy)*dy;if(v>0){const k=v*.97;a.vx-=k*dx;a.vy-=k*dy;b.vx+=k*dx;b.vy+=k*dy}
-  }
-}
-function tell(){score.classList.remove('off');const s=potted===15?'Table cleared':`${potted} of 15 potted`,el=$('span',score);if(el.textContent!==s)el.textContent=s}
-function loop(t){
-  const dt=Math.min(.033,(t-last)/1000||.016);last=t;
-  for(let i=0;i<6;i++)step(dt/6);
-  let on=false;for(const b of balls){if(b.out){if(b.z>0){b.z-=dt*5;on=true}}else if(b.vx||b.vy)on=true}
-  draw();place();tell();
-  if(on&&shown)requestAnimationFrame(loop);else{run=false;cue.style.visibility='visible'}
-}
-function go(){if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}}
-function shoot(a,p){const b=balls[0],v=p*Math.max(W,H)/62;b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v;tip.hidden=true;go()}
-const pull=e=>{const r=box.getBoundingClientRect(),b=balls[0],x=e.clientX-r.left-box.clientLeft,y=e.clientY-r.top-box.clientTop;return{a:Math.atan2(b.y-y,b.x-x),p:Math.min(150,Math.hypot(b.x-x,b.y-y))}};
-cue.addEventListener('pointerdown',e=>{if(run)return;cue.setPointerCapture(e.pointerId);aim={a:0,p:0}});
-cue.addEventListener('pointermove',e=>{if(aim){aim=pull(e);draw()}});
-cue.addEventListener('pointerup',e=>{if(!aim)return;const s=pull(e);aim=null;s.p>12?shoot(s.a,s.p):draw()});
-cue.addEventListener('pointercancel',()=>{aim=null;draw()});
-cue.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(run)return;
-  const c=balls[0],n=balls.filter(b=>!b.cue&&!b.out).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];if(n)shoot(Math.atan2(n.y-c.y,n.x-c.x)+.02,150)});
-$('button',score).onclick=()=>{rack();cue.focus({preventScroll:true})};
-let w0=0;new ResizeObserver(()=>{if(box.clientWidth!==w0||Math.abs(box.clientHeight-H)>120){w0=box.clientWidth;rack()}}).observe(box);
-new IntersectionObserver(([e])=>{shown=e.isIntersecting;if(shown&&balls.some(b=>b.vx||b.vy))go()}).observe(box);
-document.fonts?.ready.then(()=>{if(!run&&!potted)rack()});
+const T='#ff5a3c',T2='#d93a22',A='#7fd3f2',A2='#35a9d6',G='#ffc233',G2='#f09a1a',W='#fff',L='#cdbbff',K='#170a33';
+/* name, width, height, background, text, kind */
+const books=[['JavaScript',3.7,22,T,K,'front end'],['HTML',2.3,18.5,T2,W,'front end'],['React',3.1,20.5,W,T2,'front end'],['React Native',2.7,23.5,T,W,'front end'],['Node.js',3.2,19.5,A2,K,'back end'],['Express',2.4,21.5,A,K,'back end'],['PostgreSQL',3.6,24,W,'#1d7da3','back end'],['REST APIs',2.5,20,A2,K,'back end'],['Python',3.8,23,G,K,'Python and tooling'],['Docker',2.7,19,G2,K,'Python and tooling'],['Linux',2.4,21,K,G,'Python and tooling'],['Slurm',2.2,17.5,G,K,'Python and tooling'],['Git',2.6,20,G2,K,'Python and tooling'],['Cypress',2.6,22.5,L,K,'testing'],['Jest',2.3,18.5,W,K,'testing']];
+const seasons=[['Leicester','BSc Mathematics, 2019 to 2022'],['Northcoders','Trainee software engineer, 2022'],['AT Telecom','Junior web developer, 2023 to 2024'],['BIKAL','AI engineer, 2024'],['Dubai','Teaching maths, now showing']];
+const cases=[['LearnCutchi',4.6,23.5,'#b5152f',W,'learncutchi','A word game for the language my family speaks.','#1d0f1c'],['Why Not?',4.2,22,A,K,'whynot','A bucket list that turns into stories.',T],['Board To Death',5.2,24.5,'#4b2bd1',W,'boardtodeath','Board game reviews, front end and API.',G],['Snooker Scorer',4,21,K,W,'snookerscorer','A scoreboard I made for my dad.','#c91d32']];
+const set=(n,w,h)=>{const need=h*.8/(n.length*w*.62),wd=clamp((need-.4)/.0052+50,50,150),em=.4+(wd-50)*.0052;return `--fs:${Math.min(w*.62,h*.8/(n.length*em)).toFixed(2)};--wd:${wd.toFixed(0)}%`};
+let i=0;const info=[];
+const spine=(n,w,h,bg,fg,cls,x,d)=>{info.push(d);return `<button type="button" class="it ${cls}" data-i="${info.length-1}" aria-pressed="false" style="--w:${w};--h:${h};--bg:${bg};--fg:${fg};--i:${i++};${set(n,w,h)};${x}"><span>${esc(n)}</span></button>`};
+$('#gBooks').innerHTML=books.map(([n,w,h,b,f,k],j)=>spine(n,w,h,b,f,j%3===1?'flat':'',`--wt:${[800,650,900][j%3]}`,{t:n,p:`One of my ${k} books.`,l:'See all my skills',h:'#about'})).join('');
+const pan=svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" preserveAspectRatio="none"><path fill="#4b2bd1" d="M0 0h500v520H0z"/><path fill="#ff5a3c" d="M0 190h500v330H0z"/><circle cx="330" cy="235" r="105" fill="#ffc233"/><path fill="#a02a5a" d="M0 330l90-70 80 60 110-80 220 120v160H0z"/><path fill="#170a33" d="M0 400h60v-40h30v40h40v-70h34v70h36v-30h40v30h30V300l14-40 14 40v100h24v-60h40v60h20v-90h36v90h20v-50h30v50h32v120H0z"/></svg>`);
+$('#gSet').innerHTML=`<svg class="prop" style="--w:7" viewBox="0 0 120 150" aria-hidden="true"><g fill="#fff"><circle cx="30" cy="40" r="17"/><circle cx="58" cy="28" r="20"/><circle cx="88" cy="40" r="18"/><circle cx="46" cy="50" r="17"/><circle cx="74" cy="50" r="17"/></g><g fill="#ffe3a0"><circle cx="38" cy="36" r="7"/><circle cx="70" cy="30" r="8"/><circle cx="86" cy="48" r="6"/></g><path fill="#fff" d="M12 54h96l-12 96H24z"/><path fill="#ff5a3c" d="M12 54h16l5 96h-9zM44 54h14v96h-9zM74 54h14l-6 96h-9zM102 54h6l-12 96h-3z"/></svg><div class="boxset">${seasons.map(([n,d],j)=>spine(String(j+1),3.9,22.5,'transparent','#fff','sea',`--n:${j};background-image:${esc(pan)};--fs:3.4;--wd:110%`,{t:`Season ${j+1}: ${n}`,p:d+'.',l:'Go to this season',h:'#s'+(j+1),a:`Season ${j+1}, ${n}`})).join('')}</div>`;
+$('#gCases').innerHTML=cases.map(([n,w,h,b,f,id,d,c])=>spine(n,w,h,b,f,'cs',`--cap:${c}`+(id==='learncutchi'?`;background:${esc(svgUrl(KANGA))} 50% 0/calc(var(--w)*var(--k)*1cqw)`:''),{t:n,p:d,l:'Open it',h:'#'+id})).join('')+`<svg class="prop" style="--w:10.5" viewBox="0 0 220 140" aria-hidden="true"><path fill="#dccfff" d="M62 14h96c34 0 48 34 58 78 6 28-4 44-20 44-20 0-28-30-44-40H68c-16 10-24 40-44 40C8 136-2 120 4 92 14 48 28 14 62 14z"/><path fill="#170a33" d="M58 36h14v12h12v14H72v12H58V62H46V48h12z"/><circle cx="150" cy="40" r="8" fill="#ff5a3c"/><circle cx="168" cy="55" r="8" fill="#ffc233"/><circle cx="150" cy="70" r="8" fill="#35a9d6"/><circle cx="132" cy="55" r="8" fill="#4b2bd1"/><circle cx="86" cy="86" r="15" fill="#170a33"/><circle cx="134" cy="86" r="15" fill="#170a33"/><path fill="#170a33" d="M98 32h24v8H98z"/></svg>`;
+$$('.sea').forEach(b=>b.setAttribute('aria-label',info[b.dataset.i].a));
+/* Shrink any title that is too long for its spine. */
+const fit=()=>{const l=$$('.it:not(.sea)');l.forEach(b=>b.style.removeProperty('--fit'));const m=l.map(b=>[b.clientHeight*(b.matches('.flat')?.9:.8)/b.firstChild.offsetHeight,b.clientWidth*.86/b.firstChild.offsetWidth]);l.forEach((b,i)=>b.style.setProperty('--fit',Math.min(1,...m[i]).toFixed(3)))};
+fit();document.fonts?.ready.then(fit);addEventListener('resize',fit);
+const plate=$('#plate'),first=plate.innerHTML;
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const was=b.getAttribute('aria-pressed')==='true';
+  $$('.it').forEach(x=>x.setAttribute('aria-pressed',x===b&&!was));
+  if(was)return plate.innerHTML=first;
+  const d=info[b.dataset.i];plate.innerHTML=`<b>${esc(d.t)}</b><p>${esc(d.p)}</p><a href="${d.h}">${esc(d.l)}</a>`;
+  const r=plate.getBoundingClientRect();if(r.top<60)plate.scrollIntoView({block:'center'})});
 }
 
-/* ---------- Scroll: the ball on the career path, and balls that grow into sections ---------- */
+/* ---------- What's on TV ---------- */
 {
-const path=$('#path'),svg=$('svg',path),stops=$$('.stop',path);let pts=[],r=13;
-function build(){
-  const w=path.clientWidth,h=path.clientHeight,small=innerWidth<=760,x0=small?r+8:w*.33+r+8,x1=small?64-r-8+8:w*.67-r-8;
-  pts=[[(x0+x1)/2,0]];const bars=[];
-  stops.forEach((s,i)=>{const y=s.offsetTop+s.offsetHeight/2,L=i%2===0;pts.push([L?x0:x1,y]);bars.push(`<rect class="cush" x="${L?x0-r-8:x1+r}" y="${y-42}" width="8" height="84" rx="4"/>`)});
-  pts.push([(x0+x1)/2,h]);
-  const d=pts.map(p=>p.join()).join(' ');
-  svg.innerHTML=`<polyline points="${d}" fill="none" stroke="#0d1433" stroke-opacity=".3" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round"/><polyline class="ink" fill="none" stroke="#0d1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${bars.join('')}<g class="roll"><circle r="${r}" fill="#fff"/><circle cx="${r*.45}" r="3.5" fill="#c91d32"/></g>`;
-}
-const balls=$$('.ball'),links=$$('.rail nav a'),secs=links.map(a=>$(a.hash));
-let due=false;
+const S=a=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${a}</svg>`,bar=(x,y,w,c)=>`<rect x="${x}" y="${y}" width="${w}" height="9" rx="4" fill="${c}"/>`;
+$('.screen').innerHTML=[
+S(`<path fill="#ffc233" d="M0 0h400v300H0z"/><path fill="#170a33" d="M44 34h312v186H44z"/><path fill="#2a1266" d="M54 44h292v166H54z"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M84 186h170M100 60v140"/><path stroke="#7fd3f2" stroke-width="6" d="M112 74q50 200 118 0"/><path stroke="#ff5a3c" stroke-dasharray="3 10" d="M171 172V66"/></g><text x="256" y="92" font-family="Anybody" font-weight="700" font-size="26" fill="#fff">y = x²</text><path fill="#ff5a3c" d="M0 262h400v38H0z"/><path fill="#4b2bd1" d="M60 240h90v22H60z"/><path fill="#fff" d="M70 220h84v20H70z"/><path fill="#35a9d6" d="M290 206h40l-6 56h-28z"/><path stroke="#170a33" stroke-width="5" stroke-linecap="round" d="M302 206l-10-34M314 206l4-42"/>`),
+S(`<path fill="#7fd3f2" d="M0 0h400v300H0z"/><path fill="#4b2bd1" d="M0 236h400v64H0z"/><rect x="82" y="52" width="236" height="166" rx="12" fill="#170a33"/><path fill="#dccfff" d="M50 218h300l18 22H32z"/>${[[104,76,60,'#ff5a3c'],[172,76,84,'#fff'],[120,98,110,'#ffc233'],[120,120,52,'#7fd3f2'],[180,120,70,'#fff'],[136,142,92,'#dccfff'],[136,164,58,'#ff5a3c'],[104,186,40,'#ffc233']].map(a=>bar(...a)).join('')}<path fill="#ffc233" d="M22 40h46v46H22z"/><path fill="#ff5a3c" d="M334 60h46v46h-46z"/><path fill="#fff" d="M28 104h40v40H28z"/><path fill="#fff" d="M330 182h34v36h-34z"/><path fill="none" stroke="#fff" stroke-width="6" d="M364 190q16 8 0 20"/>`),
+S(`<path fill="#ff5a3c" d="M0 0h400v300H0z"/><rect x="46" y="38" width="250" height="200" rx="10" fill="#fff"/><path fill="#170a33" d="M46 48a10 10 0 0 1 10-10h230a10 10 0 0 1 10 10v18H46z"/><g fill="#ffc233"><circle cx="64" cy="52" r="5"/><circle cx="80" cy="52" r="5"/><circle cx="96" cy="52" r="5"/></g><path fill="#dccfff" d="M62 82h218v62H62z"/><path fill="#7fd3f2" d="M62 156h66v66H62zM138 156h66v66h-66zM214 156h66v66h-66z"/><rect x="262" y="104" width="96" height="164" rx="14" fill="#170a33"/><path fill="#fff" d="M272 122h76v126h-76z"/>${[0,1,2,3].map(i=>`<circle cx="288" cy="${142+i*28}" r="9" fill="#4b2bd1"/><path d="M283 ${142+i*28}l4 4 6-8" fill="none" stroke="#fff" stroke-width="3"/>${bar(304,138+i*28,34,'#dccfff')}`).join('')}`),
+S(`<path fill="#2a1266" d="M0 0h400v300H0z"/><g stroke="#dccfff" stroke-width="2.500" opacity=".8">${[70,150,230].map(a=>[50,117,183,250].map(b=>`<path d="M60 ${a}L150 ${b}"/>`).join('')).join('')}${[50,117,183,250].map(a=>`<path d="M150 ${a}L240 110M150 ${a}L240 190"/>`).join('')}</g><g fill="#7fd3f2">${[70,150,230].map(a=>`<circle cx="60" cy="${a}" r="15"/>`).join('')}</g><g fill="#ffc233">${[50,117,183,250].map(a=>`<circle cx="150" cy="${a}" r="15"/>`).join('')}</g><g fill="#ff5a3c"><circle cx="240" cy="110" r="15"/><circle cx="240" cy="190" r="15"/></g><path fill="#fff" d="M276 66h92a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10h-70l-22 20z"/>${bar(292,84,66,'#4b2bd1')}${bar(292,102,44,'#4b2bd1')}<path fill="#ffc233" d="M286 172h82a10 10 0 0 1 10 10v66l-22-20h-70a10 10 0 0 1-10-10v-36a10 10 0 0 1 10-10z"/>${bar(292,190,60,'#170a33')}`),
+S(`<path fill="#ff5a3c" d="M0 0h400v300H0z"/><path fill="#ff8a3c" d="M0 96h400v120H0z"/><circle cx="206" cy="142" r="62" fill="#ffc233"/><path fill="#4b2bd1" d="M0 206h30v-54h26v54h20v-88h32v88h18v-40h30v40h44v-70h24v70h34v-108l13-34 13 34v108h22v-60h30v60h20v-84h24v84h20v94H0z"/><path fill="#170a33" d="M0 226h400v74H0z"/><path fill="none" stroke="#170a33" stroke-width="9" d="M64 232q8-54-4-98"/><g fill="#170a33"><path d="M60 136q-38-24-56 8 30-16 56-8zM60 136q-24-40-48-30 28 6 48 30zM60 136q6-42 38-38-24 10-38 38zM60 136q36-22 54 10-26-18-54-10z"/></g><rect x="150" y="238" width="104" height="46" fill="#fff"/><text x="162" y="268" font-family="Anybody" font-weight="700" font-size="21" fill="#170a33">x + 3 = 7</text>`)].join('').replaceAll('2.500','2.5');
+const pics=$$('.screen svg'),eps=$$('#eps li'),cases=$$('.case').map(c=>({c,force:false}));
+const links=$$('.nav nav a'),secs=[$('#about'),$('#experience'),$('#projects'),$('#contact')],shelf=$('#shelf'),hero=$('.hero');
+let on=-1,due=false;
+cases.forEach(o=>{const f=()=>{o.force=true;ask()};$('.cover',o.c).addEventListener('click',f);$('.phone',o.c).addEventListener('focusin',f)});
 function paint(){
   due=false;const vh=innerHeight;
-  if(pts.length){
-    const y=calm?path.clientHeight:clamp(vh*.62-path.getBoundingClientRect().top,0,path.clientHeight);
-    let i=1;while(i<pts.length-1&&pts[i][1]<y)i++;
-    const [ax,ay]=pts[i-1],[bx,by]=pts[i],t=clamp((y-ay)/(by-ay),0,1),x=ax+(bx-ax)*t;
-    $('.ink',svg).setAttribute('points',[...pts.slice(0,i),[x,y]].map(p=>p.join()).join(' '));
-    $('.roll',svg).setAttribute('transform',`translate(${x} ${y}) rotate(${y*2.2})`);
-    $$('.cush',svg).forEach((c,k)=>c.classList.toggle('hit',pts[k+1][1]<=y+1));
-  }
-  if(!calm)for(const s of balls){
-    const top=s.parentNode.getBoundingClientRect().top,p=clamp((vh-top)/(vh*.72),0,1);
-    if(p>=1||p<=0){s.style.clipPath=p>=1?'none':'circle(0 at 50% 0)';continue}
-    const full=Math.hypot(innerWidth/2,vh);
-    const rad=34+(full-34)*p**2.4,q=clamp((p-.5)/.5,0,1),e=q*q*(3-2*q);
-    s.style.clipPath=`circle(${rad}px at 50% ${(rad+20)*(1-e)+vh*.1*e}px)`;
+  const small=innerWidth<=860,line=small?vh*.72:vh*.5;let n=0;eps.forEach((e,i)=>{if(e.getBoundingClientRect().top<line)n=i});
+  if(n!==on){const first=on<0;on=n;pics.forEach((p,i)=>p.classList.toggle('on',i===n));eps.forEach((e,i)=>e.classList.toggle('on',i===n));$('.dials b').textContent=n+1;$('#tv').style.setProperty('--ch',n);
+    if(!first&&!calm){const s=$('.screen');s.classList.remove('zap');void s.offsetWidth;s.classList.add('zap')}}
+  if(!calm){
+    shelf.style.setProperty('--lean',(clamp(scrollY/hero.offsetHeight,0,1)*(innerWidth<900?6:13)).toFixed(2));
+    for(const o of cases){const t=o.c.getBoundingClientRect().top;let p=o.force?1:clamp((vh*.52-t)/(vh*.28),0,1);p=p*p*(3-2*p);o.c.style.setProperty('--p',p.toFixed(4));o.c.classList.toggle('open',p>.5)}
   }
   let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.4)cur=i});
   links.forEach((a,i)=>i===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 }
 const ask=()=>{if(!due){due=true;requestAnimationFrame(paint)}};
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
-new ResizeObserver(()=>{build();ask()}).observe(path);
-}
-
-/* ---------- Snooker Scorer ---------- */
-{
-const el=$('#ss'),pad=$('.pad',el),out=$('output',pad),sides=$$('.side',el),diff=$('.diff',el);
-let s=[0,0],f=[0,0],who=0,n='';
-$('.keys',pad).innerHTML=[1,2,3,4,5,6,7,8,9,0].map(k=>`<button type="button">${k}</button>`).join('');
-const show=m=>{sides.forEach((b,i)=>{b.innerHTML=`<span>Player ${i+1}</span>${s[i]}<small>Frames: ${f[i]}</small>`;b.setAttribute('aria-label',`Player ${i+1}: ${s[i]} points, ${f[i]} frames. Change score`)});diff.textContent=m||(s[0]===s[1]?'Level':`Player ${s[0]>s[1]?1:2} leads by ${Math.abs(s[0]-s[1])}`)};
-const close=()=>{pad.classList.remove('open');n='';out.textContent=0;sides[who].focus({preventScroll:true})};
-sides.forEach(b=>b.onclick=()=>{who=+b.dataset.p;$('b',pad).textContent=`Player ${who+1}`;pad.classList.add('open');setTimeout(()=>$('.keys button',pad).focus({preventScroll:true}),60)});
-$('.keys',pad).onclick=e=>{const b=e.target.closest('button');if(b&&n.length<3){n=String(+(n+b.textContent));out.textContent=n}};
-$('.acts',pad).onclick=e=>{const a=e.target.dataset.a;if(!a)return;let m='';
-  if(a==='add')s[who]+=+n;if(a==='sub')s[who]=Math.max(0,s[who]-n);
-  if(a==='new'){m=s[0]===s[1]?'Frame drawn':`Frame to player ${s[0]>s[1]?1:2}`;if(s[0]!==s[1])f[s[0]>s[1]?0:1]++;s=[0,0]}
-  close();show(m)};
-pad.onkeydown=e=>{if(e.key==='Escape')close();else if(/^\d$/.test(e.key)&&n.length<3){n=String(+(n+e.key));out.textContent=n}};
-$('.reset',el).onclick=()=>{s=[0,0];f=[0,0];show()};
-show();
+$('.screen').addEventListener('animationend',e=>e.currentTarget.classList.remove('zap'));
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);paint();
 }
 
 /* ---------- LearnCutchi word game (word list from the app) ---------- */
@@ -620,3 +529,4 @@ form.onsubmit=async e=>{
 </script>
 </body>
 </html>
+
